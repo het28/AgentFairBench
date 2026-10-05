@@ -34,9 +34,9 @@ asus3@*/
 ausus3@*/
 172.16.*/
 
-# Datasets (RecBole atomic files and raw dumps)
-data/
-dataset/
+# Datasets (RecBole atomic files and raw dumps) — top-level only
+/data/
+/dataset/
 
 # Model weights and RecBole checkpoints
 saved/
