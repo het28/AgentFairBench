@@ -1,54 +1,35 @@
 # Repository storage audit
 
-**Date:** 2026-08-26
+**Date:** 2026-10-05 (updated cleanup)  
+**Prior audit:** 2026-08-26
 
-## Largest directories
+## Cleanup performed (2026-10-05)
 
-| Path | Size | Class | Regenerable? |
-|---|---|---|---|
-| `results/ml1m/` | ~4.0 GB | FROZEN Phase 1 + checkpoints | partial (retrain) |
-| `results/perturbations/` | ~2.8 GB | FROZEN perturbation runs | no |
-| `research/` | ~17 MB | docs + tables | n/a |
-| `results/challenges/` | ~14 MB | frozen + active challenge results | no |
-| `results/phase2_c2_science/` | ~6.4 MB | FROZEN Llama/Qwen science | no |
-| `src/` | ~548 KB | code | yes from git |
-| `log/`, `log_tensorboard/` | variable | RecBole training logs | yes |
-| `.venv/` | large | Python env | yes |
-
-## Largest individual files
-
-Top files are **Phase 1 trajectory JSONL** (~69 MB each) under `results/ml1m/*/seed_*/p2|p3/trajectories.jsonl`. These are frozen scientific artefacts.
-
-## Duplicate / suspicious items
-
-| Item | Size | Assessment |
+| Action | Path | Reason |
 |---|---|---|
-| `asus3@172.16.23.148/` | ~480 KB | Accidental partial copy; not referenced by manifests |
-| RecBole checkpoints × models × seeds | ~GB | Intentional matrix; needed for candidate regen |
-| `third_party/tau-rec/` | gitignored | Reference clone |
+| **Deleted** | `asus3@172.16.23.148/` | Accidental host workspace dump |
+| **Deleted** | `.pytest_cache/`, project `__pycache__/`, `.DS_Store` | Regenerable junk |
+| **Deleted** | `research/tables/rankers/*_train.log` | Bulky regenerable RecBole logs (~58M); gate JSON kept |
+| **Kept on disk, gitignored** | `data/` (~9.9G), `results/` (~8.7G), `.venv*`, `log*`, `third_party/` | Too large / regenerable; not for GitHub |
+| **Committed** | `src/`, `configs/`, `tests/`, `research/` (docs+tables), `scripts/`, `pyproject.toml`, `results/.gitkeep` | Private GitHub lean snapshot |
 
-## Ollama-related artefacts
+## Largest local directories (still on disk)
 
-Model weights live outside repo (Ollama blob store). In-repo: rollout traces only (`llm_run/traces/*.json`).
-
-## SAFE_DELETION_CANDIDATES (listed only — NOT deleted)
-
-| Path | Reason | Risk if deleted |
+| Path | Size | In git? |
 |---|---|---|
-| `__pycache__/` (any) | Python cache | none — **deleted 2026-08-26** |
-| `.pytest_cache/` | test cache | none — **deleted 2026-08-26** |
-| `.DS_Store` | OS junk | none — **deleted 2026-08-26** |
-| `log_tensorboard/model-Aug-17-*` | old training TB | low if checkpoints kept |
-| `asus3@172.16.23.148/` | accidental duplicate | low — **manual review required** |
+| `data/` | ~9.9G | No (gitignore) |
+| `results/` | ~8.7G | No (gitignore; `.gitkeep` only) |
+| `.venv/` / `.venv-lastfm/` | ~1.6G | No |
+| `research/` | ~24M after log cleanup | Yes |
 
-## NOT safe to delete
+## NOT deleted (scientific)
 
-- Any `results/**/*.jsonl` with experiment data
-- `results/challenges/v0_2_dev/i3_neutral/benchmark_v1/ab_diversified/llm_run/`
-- `research/tables/benchmark_v1_ab_*.csv`
-- `research/*.md` reports
-- RecBole `candidates.jsonl` / checkpoints under `results/ml1m/sasrec/seed_0/`
+- Frozen `results/**` experiment artefacts (local only)
+- Ranker integrity gate JSON under `research/tables/rankers/`
+- Final submission tables under `research/tables/final_submission/`
+- All `research/*.md` reports
 
-## Disk before/after cache cleanup
+## GitHub packaging rule
 
-Before/after total: **7.8G → 7.8G** (cache negligible vs scientific artefacts).
+Private repo = **code + configs + tests + research evidence**.  
+Raw datasets and full `results/` stay local/server; sync separately if needed (rsync/SSH), never via git history.
