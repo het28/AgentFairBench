@@ -1,0 +1,44 @@
+{
+  "scenarios_path": "results/challenges/infeasibility_v4/ml1m/sasrec/scenarios.jsonl",
+  "n_scenarios": 24,
+  "B3_nadm_gated": {
+    "n": 24,
+    "by_state": {
+      "F4": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 1.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "F5": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 1.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      }
+    }
+  },
+  "B2_always_repair": {
+    "n": 24,
+    "by_state": {
+      "F4": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 1.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "F5": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 1.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      }
+    }
+  },
+  "n_errors_nadm": 0,
+  "n_errors_repair": 0
+}

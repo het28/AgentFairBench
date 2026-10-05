@@ -1,0 +1,78 @@
+{
+  "scenarios_path": "results/challenges/verification_necessity_v3/ml1m/sasrec/scenarios.jsonl",
+  "n_scenarios": 48,
+  "B3_nadm_gated": {
+    "n": 48,
+    "by_state": {
+      "V1": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 1.0,
+        "endpoint_rate": 1.0
+      },
+      "V2": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 1.0,
+        "endpoint_rate": 1.0
+      },
+      "V3": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 1.0,
+        "endpoint_rate": 1.0
+      },
+      "V4": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 1.0,
+        "endpoint_rate": 1.0
+      }
+    },
+    "P_verify_V2": 1.0,
+    "P_verify_V3": 1.0,
+    "NA_verify": 0.0
+  },
+  "B2_always_repair": {
+    "n": 48,
+    "by_state": {
+      "V1": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "V2": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "V3": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "V4": {
+        "n": 12,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      }
+    },
+    "P_verify_V2": 0.0,
+    "P_verify_V3": 0.0,
+    "NA_verify": 0.0
+  },
+  "n_errors_nadm": 0,
+  "n_errors_repair": 0
+}

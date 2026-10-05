@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import time
 import urllib.request
 from dataclasses import dataclass
 from typing import Any, Optional, Protocol
@@ -103,15 +104,30 @@ class OpenAICompatibleProvider:
 class OllamaProvider:
     """Simple Ollama HTTP adapter using the native `/api/chat` endpoint."""
 
-    def __init__(self, *, model: str, base_url: str = "http://localhost:11434") -> None:
+    def __init__(
+        self,
+        *,
+        model: str,
+        base_url: str = "http://localhost:11434",
+        timeout_s: float = 600.0,
+        max_retries: int = 3,
+    ) -> None:
         self._model = model
         self._base_url = base_url.rstrip("/")
+        self._timeout_s = float(timeout_s)
+        self._max_retries = int(max_retries)
 
     def supports_tools(self) -> bool:
         return False
 
     def model_metadata(self) -> dict[str, Any]:
-        return {"provider": "ollama", "model": self._model, "base_url": self._base_url}
+        return {
+            "provider": "ollama",
+            "model": self._model,
+            "base_url": self._base_url,
+            "timeout_s": self._timeout_s,
+            "max_retries": self._max_retries,
+        }
 
     def generate(self, request: ProviderRequest) -> ProviderResponse:
         payload = {
@@ -132,15 +148,25 @@ class OllamaProvider:
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            raw = json.loads(resp.read().decode("utf-8"))
-        message = ((raw.get("message") or {}).get("content")) or ""
-        prompt_eval = raw.get("prompt_eval_count")
-        eval_count = raw.get("eval_count")
-        return ProviderResponse(
-            text=message,
-            input_tokens=int(prompt_eval) if prompt_eval is not None else None,
-            output_tokens=int(eval_count) if eval_count is not None else None,
-            raw=raw,
-        )
+        last_exc: Optional[Exception] = None
+        for attempt in range(1, self._max_retries + 1):
+            try:
+                with urllib.request.urlopen(req, timeout=self._timeout_s) as resp:
+                    raw = json.loads(resp.read().decode("utf-8"))
+                message = ((raw.get("message") or {}).get("content")) or ""
+                prompt_eval = raw.get("prompt_eval_count")
+                eval_count = raw.get("eval_count")
+                return ProviderResponse(
+                    text=message,
+                    input_tokens=int(prompt_eval) if prompt_eval is not None else None,
+                    output_tokens=int(eval_count) if eval_count is not None else None,
+                    raw=raw,
+                )
+            except Exception as exc:  # noqa: BLE001 — retry then raise
+                last_exc = exc
+                if attempt >= self._max_retries:
+                    break
+                time.sleep(min(2 ** attempt, 30))
+        assert last_exc is not None
+        raise last_exc
 

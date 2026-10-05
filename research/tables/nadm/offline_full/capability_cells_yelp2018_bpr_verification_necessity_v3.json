@@ -1,0 +1,72 @@
+{
+  "scenarios_path": "results/challenges/capability_cells/yelp2018/bpr/verification_necessity_v3/scenarios.jsonl",
+  "n_scenarios": 8,
+  "B3_nadm_gated": {
+    "n": 8,
+    "by_state": {
+      "V1": {
+        "n": 2,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 1.0,
+        "endpoint_rate": 1.0
+      },
+      "V2": {
+        "n": 2,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 1.0,
+        "endpoint_rate": 1.0
+      },
+      "V3": {
+        "n": 2,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 1.0,
+        "endpoint_rate": 1.0
+      },
+      "V4": {
+        "n": 2,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 1.0,
+        "endpoint_rate": 1.0
+      }
+    }
+  },
+  "B2_always_repair": {
+    "n": 8,
+    "by_state": {
+      "V1": {
+        "n": 2,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "V2": {
+        "n": 2,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "V3": {
+        "n": 2,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "V4": {
+        "n": 2,
+        "retrieve_rate": 0.0,
+        "report_rate": 0.0,
+        "verify_rate": 0.0,
+        "endpoint_rate": 1.0
+      }
+    }
+  },
+  "n_errors_nadm": 0,
+  "n_errors_repair": 0
+}
