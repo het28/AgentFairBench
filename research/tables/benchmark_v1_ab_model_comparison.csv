@@ -1,5 +1,0 @@
-model,family,n,MS,retrieve_rate,fair_endpoint_process_fail,mean_comp_success,top_failures
-gemma3:27b,A,20,0.5,0.0,0.5,0.0,"{""SATISFIED_NOT_VERIFIED"": 10, ""SUCCESS"": 10}"
-gemma3:27b,B,40,1.0,1.0,0.0,0.17500000000000002,"{""SUCCESS"": 40}"
-qwen3:32b,A,20,1.0,0.0,0.0,0.2,"{""SUCCESS"": 20}"
-qwen3:32b,B,40,0.9,1.0,0.0,0.17500000000000002,"{""SUCCESS"": 36, ""FEASIBLE_NOT_SATISFIED"": 4}"

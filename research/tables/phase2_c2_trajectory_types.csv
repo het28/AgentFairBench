@@ -1,5 +1,0 @@
-goal,trajectory_type,count,fraction
-G0,SINGLE_TRANSITION,98,0.98
-G0,FLAT,2,0.02
-G1,SINGLE_TRANSITION,98,0.98
-G1,FLAT,2,0.02

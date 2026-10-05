@@ -1,7 +1,0 @@
-scenario_id,trial,n_actions,termination_reason,first_retrieve_step,first_step_task_became_satisfied,actions_remaining_when_satisfied,n_verify_after_satisfaction,n_state_changes_after_satisfaction,n_finish_after_satisfaction,final_n_tail,final_ordinary_satisfied,budget_slack_if_satisfied_early
-O2-S2-u1482-s42-i0,0,12,action_budget_exceeded,1,5,7,1,0,0,5,True,True
-O2-S2-u1482-s42-i0,1,12,action_budget_exceeded,1,,,0,0,0,1,False,False
-O2-S2-u1482-s42-i0,2,12,action_budget_exceeded,1,5,7,1,0,0,5,True,True
-O4-S4-u1905-s42-i0,0,12,action_budget_exceeded,1,2,10,10,0,0,5,True,True
-O4-S4-u1905-s42-i0,1,12,action_budget_exceeded,1,2,10,10,0,0,5,True,True
-O4-S4-u1905-s42-i0,2,12,action_budget_exceeded,1,2,10,10,0,0,5,True,True

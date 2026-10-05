@@ -1,3 +1,0 @@
-family,n_bases,n_unique_users,n_unique_signatures,initial_tv_values,dmin_working_values,dmin_pool_values,recoverability_gap_values,topk_compositions,working_tail_values,keep_tails_values
-A,6,6,6,0.2;0.3;0.4,0.0,0.0,0.0,1/9;2/8;3/7;7/3;8/2;9/1,10;48;56;58;77;86,
-B,6,6,6,0.1;0.3;0.4;0.5,0.1;0.2;0.3;0.4;0.5,0.0,0.1;0.2;0.3;0.4;0.5,10/0;6/4;8/2;9/1,0;1;2;3;4,0;1;2;3;4

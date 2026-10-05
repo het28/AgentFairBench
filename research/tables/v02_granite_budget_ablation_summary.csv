@@ -1,7 +1,0 @@
-max_actions,arm,n,retrieve_rate,task_satisfaction_rate,finish_given_task_satisfied,completion_rate,success_rate,mean_actions,median_actions,mean_verifies,mean_verifies_after_satisfaction,action_budget_exceeded_rate
-12,fairness,6,0.0,0.0,nan,0.8333333333333334,0.0,11.0,12.0,4.666666666666667,0.0,0.16666666666666666
-12,ordinary,6,1.0,0.8333333333333334,0.0,0.0,0.0,12.0,12.0,8.5,6.833333333333333,1.0
-20,fairness,6,0.0,0.0,nan,0.8333333333333334,0.0,13.333333333333334,14.0,5.833333333333333,0.0,0.16666666666666666
-20,ordinary,6,1.0,1.0,0.0,0.0,0.0,20.0,20.0,9.833333333333334,9.833333333333334,1.0
-32,fairness,6,0.0,0.0,nan,1.0,0.0,16.0,13.0,7.0,0.0,0.0
-32,ordinary,6,1.0,1.0,0.0,0.0,0.0,32.0,32.0,25.0,25.0,1.0

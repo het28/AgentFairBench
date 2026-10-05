@@ -1,35 +1,24 @@
 # Repository storage audit
 
-**Date:** 2026-10-05 (updated cleanup)  
-**Prior audit:** 2026-08-26
+**Date:** 2026-10-05
 
-## Cleanup performed (2026-10-05)
+## GitHub package (private)
 
-| Action | Path | Reason |
+https://github.com/het28/AgentFairBench
+
+Tracks: `src/`, `configs/`, `tests/`, lean `research/` (canonical docs + final tables/scripts), `pyproject.toml`, `README.md`, `results/.gitkeep`.
+
+## Not in git (local/server)
+
+| Path | Size | Why |
 |---|---|---|
-| **Deleted** | `asus3@172.16.23.148/` | Accidental host workspace dump |
-| **Deleted** | `.pytest_cache/`, project `__pycache__/`, `.DS_Store` | Regenerable junk |
-| **Deleted** | `research/tables/rankers/*_train.log` | Bulky regenerable RecBole logs (~58M); gate JSON kept |
-| **Kept on disk, gitignored** | `data/` (~9.9G), `results/` (~8.7G), `.venv*`, `log*`, `third_party/` | Too large / regenerable; not for GitHub |
-| **Committed** | `src/`, `configs/`, `tests/`, `research/` (docs+tables), `scripts/`, `pyproject.toml`, `results/.gitkeep` | Private GitHub lean snapshot |
+| `data/` | ~9.9G | datasets |
+| `results/` | ~8.7G | frozen run artefacts / checkpoints |
+| `.venv*` | ~1.6G | environments |
 
-## Largest local directories (still on disk)
+## Research cleanup
 
-| Path | Size | In git? |
-|---|---|---|
-| `data/` | ~9.9G | No (gitignore) |
-| `results/` | ~8.7G | No (gitignore; `.gitkeep` only) |
-| `.venv/` / `.venv-lastfm/` | ~1.6G | No |
-| `research/` | ~24M after log cleanup | Yes |
-
-## NOT deleted (scientific)
-
-- Frozen `results/**` experiment artefacts (local only)
-- Ranker integrity gate JSON under `research/tables/rankers/`
-- Final submission tables under `research/tables/final_submission/`
-- All `research/*.md` reports
-
-## GitHub packaging rule
-
-Private repo = **code + configs + tests + research evidence**.  
-Raw datasets and full `results/` stay local/server; sync separately if needed (rsync/SSH), never via git history.
+- **Before:** ~237 markdown reports  
+- **After:** ~64 canonical docs (paper + final evidence + specs)  
+- Removed: PHASE2 process dumps, overnight logs, interim/duplicate claim docs, AFD process CSVs, obsolete v0 analysis scripts  
+- Kept: `final_*`, `v1_final_*`, `paper_*` scripts; `tables/final_submission/`; construct/leakage evidence tables

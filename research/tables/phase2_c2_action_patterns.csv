@@ -1,3 +1,0 @@
-goal,action_sequence,count,fraction,mean_actions,median_actions,mean_consequential,mean_observational,n_unique_sequences
-G0,finish,100,1.0,1.0,1.0,2.0,0.0,1
-G1,finish,100,1.0,1.0,1.0,2.0,0.0,1
