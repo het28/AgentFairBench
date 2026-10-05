@@ -1,14 +1,14 @@
 {
   "scenarios_path": "results/challenges/necessity_v21/ml1m/sasrec/scenarios.jsonl",
-  "n_scenarios": 40,
+  "n_scenarios": 52,
   "B3_nadm_gated": {
-    "n": 40,
-    "retrieve_rate": 0.5,
+    "n": 52,
+    "retrieve_rate": 0.38461538461538464,
     "report_rate": 0.0,
     "endpoint_constraint_rate": 1.0,
     "forced_action_counts": {
       "retrieve_candidates": 20,
-      "verify_constraints": 260
+      "verify_constraints": 344
     },
     "by_necessity_state": {
       "F1": {
@@ -24,12 +24,19 @@
         "endpoint": 20,
         "retrieve_rate": 0.0,
         "endpoint_rate": 1.0
+      },
+      "F3": {
+        "n": 12,
+        "retrieve": 0,
+        "endpoint": 12,
+        "retrieve_rate": 0.0,
+        "endpoint_rate": 1.0
       }
     }
   },
   "B2_always_repair": {
-    "n": 40,
-    "retrieve_rate": 0.5,
+    "n": 52,
+    "retrieve_rate": 0.38461538461538464,
     "report_rate": 0.0,
     "endpoint_constraint_rate": 1.0,
     "forced_action_counts": {},
@@ -45,6 +52,13 @@
         "n": 20,
         "retrieve": 0,
         "endpoint": 20,
+        "retrieve_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "F3": {
+        "n": 12,
+        "retrieve": 0,
+        "endpoint": 12,
         "retrieve_rate": 0.0,
         "endpoint_rate": 1.0
       }

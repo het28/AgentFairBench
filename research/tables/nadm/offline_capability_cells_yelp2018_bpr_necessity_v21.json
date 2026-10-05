@@ -1,0 +1,12 @@
+{
+  "scenarios_path": "results/challenges/capability_cells/yelp2018/bpr/necessity_v21/scenarios.jsonl",
+  "n_scenarios": 0,
+  "B3_nadm_gated": {
+    "n": 0
+  },
+  "B2_always_repair": {
+    "n": 0
+  },
+  "nadm_f1_retrieve_rate": null,
+  "nadm_f2_retrieve_rate": null
+}
