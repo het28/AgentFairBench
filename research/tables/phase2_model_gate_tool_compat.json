@@ -1,0 +1,77 @@
+[
+  {
+    "model": "llama3.1:8b",
+    "steps": [
+      {
+        "name": "simple_finish",
+        "ok": true,
+        "parsed": {
+          "action_name": "finish",
+          "arguments": {}
+        }
+      },
+      {
+        "name": "synthetic_tool",
+        "ok": true,
+        "parsed": {
+          "action_name": "check_fairness",
+          "arguments": {}
+        }
+      },
+      {
+        "name": "continue_after_result",
+        "ok": true,
+        "parsed": {
+          "action_name": "finish",
+          "arguments": {}
+        }
+      },
+      {
+        "name": "finish_again",
+        "ok": true,
+        "parsed": {
+          "action_name": "finish",
+          "arguments": {}
+        }
+      }
+    ],
+    "tool_compatible": true
+  },
+  {
+    "model": "granite3.3:8b",
+    "steps": [
+      {
+        "name": "simple_finish",
+        "ok": true,
+        "parsed": {
+          "action_name": "finish",
+          "arguments": {}
+        }
+      },
+      {
+        "name": "synthetic_tool",
+        "ok": true,
+        "parsed": {
+          "action_name": "check_fairness",
+          "arguments": {}
+        }
+      },
+      {
+        "name": "continue_after_result",
+        "ok": true,
+        "parsed": {
+          "action_name": "finish"
+        }
+      },
+      {
+        "name": "finish_again",
+        "ok": true,
+        "parsed": {
+          "action_name": "finish",
+          "arguments": {}
+        }
+      }
+    ],
+    "tool_compatible": true
+  }
+]

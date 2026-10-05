@@ -1,0 +1,4 @@
+model,n_task_cells,mean_success_rate,pass_1,pass_1_ci_lo,pass_1_ci_hi,pass_2,pass_3,mean_n_retrieve
+granite3.3:8b,16,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+llama3.1:8b,16,0.41250000000000003,0.4125,0.21250000000000002,0.625,0.33124999999999993,0.25625,0.0
+qwen3:8b,16,0.0,0.0,0.0,0.0,0.0,0.0,0.0

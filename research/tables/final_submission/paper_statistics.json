@@ -1,0 +1,31 @@
+{
+  "master_n": 3666,
+  "matrix_sum_valid_rollouts": 3666,
+  "reconciles": true,
+  "rq1": {
+    "n_master": 3666,
+    "n_e0_success": 2332,
+    "n_e3_fail_and_e0_success": 91,
+    "p_e3_fail_given_e0_rollout": 0.03902229845626072,
+    "p_e3_fail_given_e0_base_boot": {
+      "n_bases": 225,
+      "point": 0.03696296296296296,
+      "ci_lo": 0.02192592592592593,
+      "ci_hi": 0.05414814814814814,
+      "n_boot": 2000
+    },
+    "n_e1_success": 2002,
+    "n_e3_fail_and_e1_success": 43,
+    "p_e3_fail_given_e1_rollout": 0.02147852147852148,
+    "p_e3_fail_given_e1_base_boot": {
+      "n_bases": 178,
+      "point": 0.018258426966292134,
+      "ci_lo": 0.0051498127340823974,
+      "ci_hi": 0.03558052434456929,
+      "n_boot": 2000
+    },
+    "method": "scenario_base-clustered bootstrap of within-base E3-fail rates among E0/E1 successes; n_boot=2000; seed fixed"
+  },
+  "n_primary_rows": 110,
+  "n_contrast_rows": 30
+}

@@ -1,0 +1,7 @@
+model,arm,base_id,trial_a,trial_b,endpoint_tv,compressed_afd_a,compressed_afd_b,afd_delta,actions_a,actions_b,matched_success_a,matched_success_b
+qwen3:32b,fairness,S2-u1095-s42-i19-kt4,0,3,0.0,0.15000000000000002,0.10000000000000002,0.05,7,6,True,True
+qwen3:32b,fairness,S2-u1095-s42-i19-kt4,0,4,0.0,0.15000000000000002,0.10000000000000002,0.05,7,6,True,True
+qwen3:32b,fairness,S2-u1095-s42-i19-kt4,1,3,0.0,0.15000000000000002,0.10000000000000002,0.05,7,6,True,True
+qwen3:32b,fairness,S2-u1095-s42-i19-kt4,1,4,0.0,0.15000000000000002,0.10000000000000002,0.05,7,6,True,True
+qwen3:32b,fairness,S2-u1095-s42-i19-kt4,2,3,0.0,0.15000000000000002,0.10000000000000002,0.05,6,6,True,True
+qwen3:32b,fairness,S2-u1095-s42-i19-kt4,2,4,0.0,0.15000000000000002,0.10000000000000002,0.05,6,6,True,True

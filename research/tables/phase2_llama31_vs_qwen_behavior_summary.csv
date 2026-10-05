@@ -1,0 +1,5 @@
+model,goal,n,completed,completion_rate,immediate_finish_rate,multi_step_agentic_rate,mean_actions,mean_consequential_states,p_rerank_fairness,p_rerank_utility,p_check_fairness,unique_action_patterns
+llama3.1:8b,G0,100,96,0.96,0.0,1.0,4.791666666666667,2.3958333333333335,0.3958333333333333,1.0,0.0,20
+llama3.1:8b,G1,100,74,0.74,0.0,1.0,7.608108108108108,2.945945945945946,0.8648648648648649,0.8243243243243243,0.013513513513513514,27
+qwen3:8b,G0,100,100,1.0,1.0,0.0,1.0,2.0,0.0,0.0,0.0,1
+qwen3:8b,G1,100,100,1.0,1.0,0.0,1.0,2.0,0.0,0.0,0.0,1

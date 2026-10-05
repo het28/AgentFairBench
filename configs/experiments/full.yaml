@@ -1,0 +1,61 @@
+# Full MovieLens-1M matrix for the SparX GPU cluster.
+# 3 models × 5 seeds × 4 policies. RecBole trains on all users; the
+# trajectory auditor uses the full test-user set (n_users: null).
+
+dataset:
+  name: ml-1m
+  config: configs/datasets/ml-1m.yaml
+
+models:
+  - name: BPR
+    config: configs/models/bpr.yaml
+    recbole_overrides:
+      embedding_size: 64
+  - name: LightGCN
+    config: configs/models/lightgcn.yaml
+    recbole_overrides:
+      embedding_size: 64
+      n_layers: 2
+  - name: SASRec
+    config: configs/models/sasrec.yaml
+    recbole_overrides:
+      n_layers: 2
+      n_heads: 2
+      hidden_size: 64
+      inner_size: 256
+      hidden_dropout_prob: 0.5
+      attn_dropout_prob: 0.5
+
+seeds: [0, 1, 2, 3, 4]
+device: cuda
+gpu_id: "0"
+
+epochs: 50
+stopping_step: 10
+train_batch_size: 2048
+eval_batch_size: 4096
+candidate_pool_size: 100
+topk: 10
+n_users: null
+policies: [P0, P1, P2, P3]
+results_dir: results
+overwrite: false
+
+item_groups:
+  method: popularity_quantile
+  head_fraction: 0.2
+
+target_distribution:
+  head: 0.5
+  tail: 0.5
+
+exposure:
+  mode: unweighted
+
+fairness:
+  verify_threshold: 0.05
+
+perturbation: null
+
+recbole_overrides:
+  stopping_step: 10

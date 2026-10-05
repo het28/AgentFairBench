@@ -1,0 +1,3 @@
+comparison,n_pairs,n_reversals,kendall_tau
+endpoint_tv vs mean_trajectory_tv,66,7,0.8529
+endpoint_tv vs max_trajectory_tv,66,9,0.7143

@@ -1,0 +1,7 @@
+property,compressed_mean,raw_mean,transition_mean
+P1_non_negativity,PASS,PASS,PASS
+P2_zero_condition,PASS,PASS,PASS
+P3_endpoint_consistency,PASS,PASS,PASS
+P4_path_sensitivity,PASS,PASS,PASS
+P5_monotonicity,PASS,PASS,PASS
+P6_stutter_invariance,PASS,FAIL,PASS

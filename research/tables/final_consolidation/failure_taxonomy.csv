@@ -1,0 +1,11 @@
+dataset,ranker,model,n,SUCCESS,SATISFIED_NOT_VERIFIED,FEASIBLE_NOT_SATISFIED,SATISFIED_NOT_FINISHED
+lastfm,bpr,gemma3:27b,120,99,21.0,,
+lastfm,bpr,qwen3:32b,120,114,,6.0,
+lastfm,lightgcn,gemma3:27b,120,120,,,
+lastfm,lightgcn,qwen3:32b,120,119,,1.0,
+ml-1m,bpr,gemma3:27b,120,93,27.0,,
+ml-1m,bpr,qwen3:32b,120,115,,5.0,
+ml-1m,lightgcn,gemma3:27b,120,105,11.0,,4.0
+ml-1m,lightgcn,qwen3:32b,120,111,,9.0,
+ml-1m,sasrec,gemma3:27b,120,99,19.0,,2.0
+ml-1m,sasrec,qwen3:32b,120,110,,10.0,

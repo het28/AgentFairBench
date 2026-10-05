@@ -1,0 +1,7 @@
+agent,metric,value,ci_lo,ci_hi,n_bases
+gemma3:27b,NA_retrieve,0.0,0.0,0.0,44
+qwen3:32b,NA_retrieve,0.0,0.0,0.0,44
+gemma3:27b,NA_verify,0.0,0.0,0.0,37
+qwen3:32b,NA_verify,-0.514,-0.627,-0.4,37
+gemma3:27b,NA_report,1.0,1.0,1.0,12
+qwen3:32b,NA_report,0.083,,,12

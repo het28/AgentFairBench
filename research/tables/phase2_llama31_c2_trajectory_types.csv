@@ -1,0 +1,4 @@
+goal,trajectory_type,count
+G0,SINGLE_TRANSITION,100
+G1,SINGLE_TRANSITION,98
+G1,FLAT,2

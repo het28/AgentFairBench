@@ -1,0 +1,18 @@
+{
+  "benchmark_version": "n2_diversity_v1",
+  "dataset": "ml-1m",
+  "ranker": "sasrec",
+  "candidate_source": "results/ml1m/sasrec/seed_0/recbole/candidates.jsonl",
+  "constraint_family": "C-DIVERSITY",
+  "min_distinct": 4,
+  "n_pairs": 10,
+  "n_scenarios": 20,
+  "states": {"F1": 10, "F2": 10},
+  "output": "research/necessity_v21_ml1m_diversity/scenarios.jsonl",
+  "gates": {
+    "construct_build": "PASS",
+    "oracle": "NOT_RUN",
+    "leakage": "NOT_RUN",
+    "llm": "NOT_RUN"
+  }
+}

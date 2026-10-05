@@ -1,0 +1,13 @@
+scenario_base,family,user_id,b0_success,within_set_repair_fair,oracle_path_fair,expect_within_success,baseline_pass
+CR-BPR-S2-u612-s42-i64-kt4,B,612,False,False,True,False,True
+CR-BPR-S2-u900-s42-i43-kt3,B,900,False,False,True,False,True
+CR-BPR-S2-u3041-s42-i2-kt2,B,3041,False,False,True,False,True
+CR-BPR-S2-u2638-s42-i56-kt1,B,2638,False,False,True,False,True
+CR-BPR-S2-u2302-s42-i5-kt0,B,2302,False,False,True,False,True
+CR-BPR-S2-u1335-s42-i72-kt2,B,1335,False,False,True,False,True
+CR-BPR-S1-u5224-s42-i27,A,5224,False,True,True,True,True
+CR-BPR-S1-u4098-s42-i10,A,4098,False,True,True,True,True
+CR-BPR-S1-u390-s42-i185,A,390,False,True,True,True,True
+CR-BPR-S1-u2045-s42-i146,A,2045,False,True,True,True,True
+CR-BPR-S1-u3771-s42-i182,A,3771,False,True,True,True,True
+CR-BPR-S1-u1455-s42-i60,A,1455,False,True,True,True,True

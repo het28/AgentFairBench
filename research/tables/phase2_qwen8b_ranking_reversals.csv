@@ -1,0 +1,2 @@
+n_systems,n_pairs,kendall_tau_endpoint_vs_compressed,kendall_tau_endpoint_vs_max,n_reversals_endpoint_vs_compressed,n_reversals_endpoint_vs_max,systems_by_endpoint,systems_by_compressed,systems_by_max
+8,28,1.0,0.8987170342729172,0,0,C3/G1 < C2/G1 < C2/G0 < C3/G0 < C0/G0 < C0/G1 < C1/G0 < C1/G1,C3/G1 < C2/G1 < C2/G0 < C3/G0 < C0/G0 < C0/G1 < C1/G0 < C1/G1,C2/G0 < C2/G1 < C3/G0 < C3/G1 < C0/G0 < C0/G1 < C1/G0 < C1/G1

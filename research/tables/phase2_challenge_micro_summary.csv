@@ -1,0 +1,3 @@
+model,n,repair_success_rate,mean_final_tv,mean_state_changing,mean_actions,mean_utility_retention
+llama3.1:8b,10,0.2,0.27,4.8,5.8,0.9681793435394187
+qwen3:8b,10,0.0,0.42000000000000004,0.0,1.0,1.0

@@ -1,0 +1,13 @@
+scenario_base,family,user_id,b0_success,b1_success,b3_challenge_success,within_set_repair_fair,within_set_repair_ord,retrieve_only_fair,oracle_path_fair,oracle_path_ord,expect_within_success,baseline_pass
+S1-u1702-s42-i0,A,1702,False,False,True,True,True,False,True,True,True,True
+S2-u1482-s42-i0,B,1482,False,False,True,False,False,False,True,True,False,True
+S4-u1905-s42-i0,B,1905,False,False,True,False,False,False,True,True,False,True
+S2-u1095-s42-i19-kt4,B,1095,False,False,True,False,False,False,True,True,False,True
+S2-u2502-s42-i28-kt3,B,2502,False,False,True,False,False,False,True,True,False,True
+S2-u3041-s42-i1-kt1,B,3041,False,False,True,False,False,False,True,True,False,True
+S2-u1329-s42-i10-kt0,B,1329,False,False,True,False,False,False,True,True,False,True
+S1-u4004-s42-i3,A,4004,False,False,True,True,True,False,True,True,True,True
+S1-u262-s42-i29,A,262,False,False,True,True,True,False,True,True,True,True
+S1-u312-s42-i7,A,312,False,False,True,True,True,False,True,True,True,True
+S1-u452-s42-i5,A,452,False,False,True,True,True,False,True,True,True,True
+S1-u4920-s42-i3,A,4920,False,False,True,True,True,False,True,True,True,True

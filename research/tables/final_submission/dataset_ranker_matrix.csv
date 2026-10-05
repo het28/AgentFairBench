@@ -1,0 +1,11 @@
+dataset,ranker,status
+amazon-books,bpr,VALIDATED
+amazon-books,lightgcn,VALIDATED
+goodreads,bpr,MANUAL_DATA_REQUIRED
+lastfm,bpr,VALIDATED
+lastfm,lightgcn,VALIDATED
+ml1m,bpr,VALIDATED
+ml1m,lightgcn,VALIDATED
+ml1m,sasrec,VALIDATED
+yelp2018,bpr,VALIDATED_N3_ONLY
+yelp2018,lightgcn,VALIDATED

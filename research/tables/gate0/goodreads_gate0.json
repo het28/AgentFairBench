@@ -1,0 +1,11 @@
+{
+  "G0.1_provenance": "PASS",
+  "G0.2_license": "PASS_ASSUMED_ACADEMIC",
+  "G0.3_schema": "PASS",
+  "G0.4_preprocessing": "PASS_METADATA_ONLY",
+  "G0.5_statistics": "PASS_CATALOG",
+  "G0.6_split": "FAIL_NO_INTERACTIONS",
+  "G0.7_id_mapping": "N/A",
+  "G0.8_candidate_feasibility": "FAIL_NO_INTERACTIONS",
+  "verdict": "GATE0_BLOCKED_INTERACTIONS_MISSING"
+}

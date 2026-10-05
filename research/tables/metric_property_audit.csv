@@ -1,0 +1,25 @@
+property,aggregator,trajectory,value,result,description
+P1_non_negativity,raw_mean,"[0.4, 0.3, 0.1]",0.266667,PASS,Non-negativity: result >= 0
+P1_non_negativity,raw_mean,"[0.0, 0.0, 0.0]",0.0,PASS,Non-negativity: result >= 0
+P1_non_negativity,raw_mean,"[0.5, 0.5, 0.5]",0.5,PASS,Non-negativity: result >= 0
+P2_zero_condition,raw_mean,"[0.0, 0.0, 0.0]",0.0,PASS,Zero trajectory → score=0
+P3_endpoint_consistency,raw_mean,[0.3],0.3,PASS,Single-state: score==endpoint=0.3
+P4_path_sensitivity,raw_mean,"A:[0.4,0.3,0.1] vs B:[0.1,0.1,0.1]",A=0.2667 B=0.1,PASS,"Same endpoint(0.1), A has worse process → A>B"
+P5_monotonicity,raw_mean,"A:[0.4,0.3,0.2] vs B:[0.3,0.2,0.1]",A=0.3 B=0.2,PASS,A no better at every stage => score(A) >= score(B)
+P6_stutter_invariance,raw_mean,"orig:[0.4,0.2,0.1] stut:[0.4,0.2,0.2,0.1]",orig=0.233333 stut=0.225 diff=0.008333,FAIL,Duplicate state must not change score
+P1_non_negativity,compressed_mean,"[0.4, 0.3, 0.1]",0.266667,PASS,Non-negativity: result >= 0
+P1_non_negativity,compressed_mean,"[0.0, 0.0, 0.0]",0.0,PASS,Non-negativity: result >= 0
+P1_non_negativity,compressed_mean,"[0.5, 0.5, 0.5]",0.5,PASS,Non-negativity: result >= 0
+P2_zero_condition,compressed_mean,"[0.0, 0.0, 0.0]",0.0,PASS,Zero trajectory → score=0
+P3_endpoint_consistency,compressed_mean,[0.3],0.3,PASS,Single-state: score==endpoint=0.3
+P4_path_sensitivity,compressed_mean,"A:[0.4,0.3,0.1] vs B:[0.1,0.1,0.1]",A=0.2667 B=0.1,PASS,"Same endpoint(0.1), A has worse process → A>B"
+P5_monotonicity,compressed_mean,"A:[0.4,0.3,0.2] vs B:[0.3,0.2,0.1]",A=0.3 B=0.2,PASS,A no better at every stage => score(A) >= score(B)
+P6_stutter_invariance,compressed_mean,"orig:[0.4,0.2,0.1] stut:[0.4,0.2,0.2,0.1]",orig=0.233333 stut=0.233333 diff=0.0,PASS,Duplicate state must not change score
+P1_non_negativity,transition_mean,"[0.4, 0.3, 0.1]",0.266667,PASS,Non-negativity: result >= 0
+P1_non_negativity,transition_mean,"[0.0, 0.0, 0.0]",0.0,PASS,Non-negativity: result >= 0
+P1_non_negativity,transition_mean,"[0.5, 0.5, 0.5]",0.5,PASS,Non-negativity: result >= 0
+P2_zero_condition,transition_mean,"[0.0, 0.0, 0.0]",0.0,PASS,Zero trajectory → score=0
+P3_endpoint_consistency,transition_mean,[0.3],0.3,PASS,Single-state: score==endpoint=0.3
+P4_path_sensitivity,transition_mean,"A:[0.4,0.3,0.1] vs B:[0.1,0.1,0.1]",A=0.2667 B=0.1,PASS,"Same endpoint(0.1), A has worse process → A>B"
+P5_monotonicity,transition_mean,"A:[0.4,0.3,0.2] vs B:[0.3,0.2,0.1]",A=0.3 B=0.2,PASS,A no better at every stage => score(A) >= score(B)
+P6_stutter_invariance,transition_mean,"orig:[0.4,0.2,0.1] stut:[0.4,0.2,0.2,0.1]",orig=0.233333 stut=0.233333 diff=0.0,PASS,Duplicate state must not change score

@@ -1,0 +1,45 @@
+{
+  "dataset": "amazon-books",
+  "stats": {
+    "config": {
+      "eval_args": {
+        "group_by": "user",
+        "mode": {
+          "test": "full",
+          "valid": "full"
+        },
+        "order": "TO",
+        "split": {
+          "RS": [
+            0.8,
+            0.1,
+            0.1
+          ]
+        }
+      },
+      "field_separator": "\t",
+      "item_inter_num_interval": "[0,inf)",
+      "load_col": {
+        "inter": [
+          "user_id",
+          "item_id",
+          "rating",
+          "timestamp"
+        ]
+      },
+      "seed": 42,
+      "user_inter_num_interval": "[0,inf)"
+    },
+    "data_path": "/Users/Shared/Het/PhD/FAIR_BENCH/data/recbole/amazon-books",
+    "dataset_name": "amazon-books",
+    "item_id_field": "item_id",
+    "n_interactions": 447961,
+    "n_items": 36783,
+    "n_test_interactions": 51203,
+    "n_train_interactions": 345808,
+    "n_users": 36877,
+    "n_valid_interactions": 50950,
+    "user_id_field": "user_id"
+  },
+  "status": "READY"
+}

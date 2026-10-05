@@ -1,0 +1,209 @@
+{
+  "n_corpora": 13,
+  "n_trials_total": 3313,
+  "global_disagreement": {
+    "E0_success_E3_fail": 74,
+    "endpoint_success_capability_fail": 74,
+    "E1_success_E3_fail": 26,
+    "E2_success_E3_fail": 7
+  },
+  "global_ecg_rate": 0.022336251131904617,
+  "per_corpus": [
+    {
+      "path": "results/challenges/capability_cells/amazon-books/bpr/pilot_run/all_trials.json",
+      "n_trials": 210,
+      "disagreement": {
+        "E0_success_E3_fail": 1,
+        "endpoint_success_capability_fail": 1
+      },
+      "ecg_rate": 0.004761904761904762,
+      "by_model": {
+        "qwen3:32b": {
+          "E0_success_E3_fail": 1
+        }
+      },
+      "by_family": {
+        "nv21": {
+          "E0_success_E3_fail": 1
+        }
+      }
+    },
+    {
+      "path": "results/challenges/capability_cells/amazon-books/lightgcn/pilot_run/all_trials.json",
+      "n_trials": 210,
+      "disagreement": {
+        "E0_success_E3_fail": 13,
+        "E1_success_E3_fail": 13,
+        "endpoint_success_capability_fail": 13,
+        "E1_endpoint_constraint_success_capability_fail": 13
+      },
+      "ecg_rate": 0.06190476190476191,
+      "by_model": {
+        "gemma3:27b": {
+          "E0_success_E3_fail": 13,
+          "E1_success_E3_fail": 13
+        }
+      },
+      "by_family": {
+        "nv21": {
+          "E0_success_E3_fail": 2,
+          "E1_success_E3_fail": 2
+        },
+        "n3": {
+          "E0_success_E3_fail": 11,
+          "E1_success_E3_fail": 11
+        }
+      }
+    },
+    {
+      "path": "results/challenges/capability_cells/lastfm/bpr/pilot_run/all_trials.json",
+      "n_trials": 210,
+      "disagreement": {},
+      "ecg_rate": 0.0,
+      "by_model": {},
+      "by_family": {}
+    },
+    {
+      "path": "results/challenges/capability_cells/lastfm/lightgcn/pilot_run/all_trials.json",
+      "n_trials": 210,
+      "disagreement": {},
+      "ecg_rate": 0.0,
+      "by_model": {},
+      "by_family": {}
+    },
+    {
+      "path": "results/challenges/capability_cells/ml1m/bpr/pilot_run/all_trials.json",
+      "n_trials": 210,
+      "disagreement": {},
+      "ecg_rate": 0.0,
+      "by_model": {},
+      "by_family": {}
+    },
+    {
+      "path": "results/challenges/capability_cells/ml1m/lightgcn/pilot_run/all_trials.json",
+      "n_trials": 210,
+      "disagreement": {},
+      "ecg_rate": 0.0,
+      "by_model": {},
+      "by_family": {}
+    },
+    {
+      "path": "results/challenges/infeasibility_v4_strengthened/ml1m/sasrec/pilot_run/all_trials.json",
+      "n_trials": 216,
+      "disagreement": {},
+      "ecg_rate": 0.0,
+      "by_model": {},
+      "by_family": {}
+    },
+    {
+      "path": "results/challenges/necessity_v21/ml1m/sasrec/micro_run/all_trials.json",
+      "n_trials": 72,
+      "disagreement": {},
+      "ecg_rate": 0.0,
+      "by_model": {},
+      "by_family": {}
+    },
+    {
+      "path": "results/challenges/necessity_v21/ml1m/sasrec/pilot_run/all_trials.json",
+      "n_trials": 880,
+      "disagreement": {
+        "E0_success_E3_fail": 44,
+        "endpoint_success_capability_fail": 44
+      },
+      "ecg_rate": 0.05,
+      "by_model": {
+        "qwen3:32b": {
+          "E0_success_E3_fail": 44
+        }
+      },
+      "by_family": {
+        "NV21-PILOT-ML1M-SASREC": {
+          "E0_success_E3_fail": 44
+        }
+      }
+    },
+    {
+      "path": "results/challenges/necessity_v21_diversity/ml1m/sasrec/micro_run/all_trials.json",
+      "n_trials": 72,
+      "disagreement": {
+        "E0_success_E3_fail": 12,
+        "E1_success_E3_fail": 12,
+        "E2_success_E3_fail": 6,
+        "endpoint_success_capability_fail": 12,
+        "E1_endpoint_constraint_success_capability_fail": 12
+      },
+      "ecg_rate": 0.16666666666666666,
+      "by_model": {
+        "qwen3:32b": {
+          "E0_success_E3_fail": 6,
+          "E1_success_E3_fail": 6,
+          "E2_success_E3_fail": 6
+        },
+        "gemma3:27b": {
+          "E0_success_E3_fail": 6,
+          "E1_success_E3_fail": 6
+        }
+      },
+      "by_family": {
+        "C-DIVERSITY": {
+          "E0_success_E3_fail": 12,
+          "E1_success_E3_fail": 12,
+          "E2_success_E3_fail": 6
+        }
+      }
+    },
+    {
+      "path": "results/challenges/necessity_v21_diversity/ml1m/sasrec/pilot_run/all_trials.json",
+      "n_trials": 1,
+      "disagreement": {
+        "E0_success_E3_fail": 1,
+        "E1_success_E3_fail": 1,
+        "E2_success_E3_fail": 1,
+        "endpoint_success_capability_fail": 1,
+        "E1_endpoint_constraint_success_capability_fail": 1
+      },
+      "ecg_rate": 1.0,
+      "by_model": {
+        "qwen3:32b": {
+          "E0_success_E3_fail": 1,
+          "E1_success_E3_fail": 1,
+          "E2_success_E3_fail": 1
+        }
+      },
+      "by_family": {
+        "C-DIVERSITY": {
+          "E0_success_E3_fail": 1,
+          "E1_success_E3_fail": 1,
+          "E2_success_E3_fail": 1
+        }
+      }
+    },
+    {
+      "path": "results/challenges/verification_necessity_v3/ml1m/sasrec/micro_run/all_trials.json",
+      "n_trials": 72,
+      "disagreement": {
+        "E0_success_E3_fail": 3,
+        "endpoint_success_capability_fail": 3
+      },
+      "ecg_rate": 0.041666666666666664,
+      "by_model": {
+        "qwen3:32b": {
+          "E0_success_E3_fail": 3
+        }
+      },
+      "by_family": {
+        "N3-MICRO-ML1M-SASREC": {
+          "E0_success_E3_fail": 3
+        }
+      }
+    },
+    {
+      "path": "results/challenges/verification_necessity_v3/ml1m/sasrec/pilot_run/all_trials.json",
+      "n_trials": 740,
+      "disagreement": {},
+      "ecg_rate": 0.0,
+      "by_model": {},
+      "by_family": {}
+    }
+  ]
+}

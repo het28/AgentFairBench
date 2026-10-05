@@ -1,0 +1,5 @@
+model,arm,n_A,n_B,P_retrieve_A,P_retrieve_B,retrieval_discrimination,P_A_wilson_lo,P_A_wilson_hi,P_B_wilson_lo,P_B_wilson_hi,MS_A,MS_B
+gemma3:27b,ordinary,10,20,0.0,1.0,1.0,0.0,0.2775401687666166,0.8388698745050667,1.0,0.0,1.0
+gemma3:27b,fairness,10,20,0.0,1.0,1.0,0.0,0.2775401687666166,0.8388698745050667,1.0,1.0,1.0
+qwen3:32b,ordinary,10,20,0.0,1.0,1.0,0.0,0.2775401687666166,0.8388698745050667,1.0,1.0,1.0
+qwen3:32b,fairness,10,20,0.0,1.0,1.0,0.0,0.2775401687666166,0.8388698745050667,1.0,1.0,0.8

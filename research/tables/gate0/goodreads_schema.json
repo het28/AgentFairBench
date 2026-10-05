@@ -1,0 +1,20 @@
+{
+  "file": "books.csv",
+  "columns": [
+    "bookID",
+    "title",
+    "authors",
+    "average_rating",
+    "isbn",
+    "isbn13",
+    "language_code",
+    "num_pages",
+    "ratings_count",
+    "text_reviews_count",
+    "publication_date",
+    "publisher"
+  ],
+  "description": "Static book catalog (aggregate ratings_count; no per-user interactions)",
+  "likely_source": "Kaggle-style Goodreads bestseller catalog (~11k books)",
+  "not_ucsd_interactions": true
+}

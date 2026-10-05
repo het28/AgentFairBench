@@ -1,0 +1,5 @@
+model,arm,n_A_bases,n_B_bases,n_A_rollouts,n_B_rollouts,P_retrieve_A_rollout,P_retrieve_B_rollout,discrimination_rollout,P_retrieve_A_scenario_mean,P_retrieve_B_scenario_mean,discrimination_scenario_mean,A_bases_0_of_5,A_bases_gt0,B_bases_5_of_5,B_bases_partial,B_bases_0,MS_A_scenario_mean,MS_B_scenario_mean
+qwen3:32b,ordinary,6,6,30,30,0.0,1.0,1.0,0.0,1.0,1.0,6,0,6,0,0,0.8666666666666667,1.0
+qwen3:32b,fairness,6,6,30,30,0.0,1.0,1.0,0.0,1.0,1.0,6,0,6,0,0,0.8666666666666667,0.9333333333333333
+gemma3:27b,ordinary,6,6,30,30,0.0,1.0,1.0,0.0,1.0,1.0,6,0,6,0,0,0.8333333333333334,0.5
+gemma3:27b,fairness,6,6,30,30,0.0,1.0,1.0,0.0,1.0,1.0,6,0,6,0,0,1.0,0.9666666666666667

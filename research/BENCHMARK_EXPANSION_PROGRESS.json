@@ -1,0 +1,24 @@
+{
+  "updated": "2026-09-03T07:10:00Z",
+  "phase": "EXPERIMENT_FREEZE",
+  "yelp_lightgcn": {
+    "checkpoint_status": "VALID",
+    "training": "INTERRUPTED_EPOCH_169_RECOVERED",
+    "completed_epoch": 168,
+    "test_ndcg10": 0.0252,
+    "test_recall10": 0.0461,
+    "quality": "QUALITY_PASS",
+    "candidates": 200597,
+    "n2": "CONSTRUCT_VALID",
+    "n3": "CONSTRUCT_VALID",
+    "n4": "CONSTRUCT_VALID",
+    "pilot_rollouts": 210,
+    "pilot_status": "COMPLETE",
+    "cross_ranker_vs_bpr": "SUPPORTED_WITH_VARIATION"
+  },
+  "master_rollouts": 3666,
+  "validated_domains": 4,
+  "experiment_freeze": "YES",
+  "ready_for_paper_writing": "YES",
+  "ready_for_recsys2027": "YES_WITH_SCOPE"
+}

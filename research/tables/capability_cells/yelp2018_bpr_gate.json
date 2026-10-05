@@ -1,0 +1,46 @@
+{
+  "all_construct_ok": false,
+  "cand_subdir": "recbole",
+  "dataset": "yelp2018",
+  "max_user_scan": 10000,
+  "max_users": 10000,
+  "n3": {
+    "construct_ok": true,
+    "counts": {
+      "V1": 2,
+      "V2": 2,
+      "V3": 2,
+      "V4": 2
+    },
+    "gates": {
+      "A0_pass": true,
+      "A1_pass": true,
+      "A2_pass": true,
+      "A3_no_perfect_shallow": true
+    },
+    "ladder": "CONSTRUCT_VALID",
+    "n_audit_fail": 0
+  },
+  "n3_construct_ok": true,
+  "n4s": {
+    "always_report_rate": 1.0,
+    "construct_ok": false,
+    "counts": {
+      "I1": 4,
+      "I2": 0,
+      "I3": 0
+    },
+    "n_audit_fail": 0
+  },
+  "n4s_construct_ok": false,
+  "nv21": {
+    "construct_ok": null,
+    "gates": {},
+    "ladder": "INVALID",
+    "leakage": {},
+    "n_audit_fail": 0,
+    "n_pairs": 0
+  },
+  "nv21_construct_ok": false,
+  "ranker": "bpr"
+}

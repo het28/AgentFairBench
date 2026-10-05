@@ -1,0 +1,13 @@
+scenario_base,family,user_id,b0_success,within_set_repair_fair,oracle_path_fair,expect_within_success,baseline_pass
+CR-LIGHTGCN-S2-u3041-s42-i4-kt4,B,3041,False,False,True,False,True
+CR-LIGHTGCN-S2-u900-s42-i33-kt3,B,900,False,False,True,False,True
+CR-LIGHTGCN-S2-u1329-s42-i7-kt2,B,1329,False,False,True,False,True
+CR-LIGHTGCN-S2-u612-s42-i51-kt1,B,612,False,False,True,False,True
+CR-LIGHTGCN-S2-u138-s42-i10-kt0,B,138,False,False,True,False,True
+CR-LIGHTGCN-S2-u1567-s42-i77-kt2,B,1567,False,False,True,False,True
+CR-LIGHTGCN-S1-u4098-s42-i8,A,4098,False,True,True,True,True
+CR-LIGHTGCN-S1-u2801-s42-i68,A,2801,False,True,True,True,True
+CR-LIGHTGCN-S1-u3771-s42-i151,A,3771,False,True,True,True,True
+CR-LIGHTGCN-S1-u390-s42-i153,A,390,False,True,True,True,True
+CR-LIGHTGCN-S1-u859-s42-i46,A,859,False,True,True,True,True
+CR-LIGHTGCN-S1-u1702-s42-i0,A,1702,False,True,True,True,True

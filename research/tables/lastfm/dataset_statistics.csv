@@ -1,0 +1,2 @@
+n_users,n_items,n_interactions,density,item_pop_quantiles,user_inter_quantiles,item_pop_mean,item_pop_max,user_inter_mean,user_inter_max,primary_head_fraction,primary_head_items,primary_tail_items,primary_head_interaction_share,equal_exposure_target_feasible_catalog,global_top10_all_head
+1892,17632,92834,0.002782815119924182,"{'0.1': 1.0, '0.25': 1.0, '0.5': 1.0, '0.75': 3.0, '0.9': 8.0, '0.95': 18.0, '0.99': 81.0}","{'0.1': 50.0, '0.25': 50.0, '0.5': 50.0, '0.75': 50.0, '0.9': 50.0}",5.265086206896552,611,49.06659619450317,50,0.2,3526,14106,0.7994161621819592,True,True

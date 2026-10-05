@@ -1,0 +1,5 @@
+controller,termination_reason,count
+C1,completed,198
+C1,invalid_finish_output,2
+C2,completed,170
+C2,action_budget_exceeded,30

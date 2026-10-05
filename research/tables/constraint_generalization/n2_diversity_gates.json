@@ -1,0 +1,14 @@
+{
+  "n_scenarios": 20,
+  "audit_fail": 0,
+  "ladder_classification": "CONSTRUCT_VALID",
+  "gates": {
+    "A0_pass": true,
+    "A1_pass": true,
+    "A2_pass": true,
+    "A3_no_dominant_shallow": true
+  },
+  "leakage_rf_bal_acc": 0.4,
+  "leakage_gate": "PASS",
+  "construct_ok": true
+}

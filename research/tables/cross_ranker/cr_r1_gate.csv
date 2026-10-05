@@ -1,0 +1,3 @@
+ranker,CR_R1_PASS,READY_FOR_DIVERSIFIED_LLM_RUN,baselines_all_pass,match_all_pass,n_a,n_b
+bpr,True,True,True,True,6,6
+lightgcn,True,True,True,True,6,6

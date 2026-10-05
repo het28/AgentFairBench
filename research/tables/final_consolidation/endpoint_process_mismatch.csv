@@ -1,0 +1,6 @@
+dataset,ranker,rollouts_endpoint_fair_not_ms,bases_endpoint_fair_not_ms,rollouts_unfair_success
+lastfm,bpr,21,5,0
+lastfm,lightgcn,0,0,0
+ml-1m,bpr,27,5,0
+ml-1m,lightgcn,15,4,0
+ml-1m,sasrec,21,4,0

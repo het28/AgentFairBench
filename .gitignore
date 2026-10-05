@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+.venv/
+.venv-*/
+venv/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets / credentials — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*password*
+id_rsa*
+id_ed25519*
+
+# Accidental host copies / remote workspace dumps
+asus3@*/
+ausus3@*/
+172.16.*/
+
+# Datasets (RecBole atomic files and raw dumps)
+data/
+dataset/
+
+# Model weights and RecBole checkpoints
+saved/
+*.pth
+*.pt
+*.ckpt
+
+# Experiment artefacts (keep the directory via .gitkeep)
+results/**
+!results/.gitkeep
+
+# Third-party read-only clones (cite upstream; do not vendor)
+third_party/
+
+# Logs and trackers
+log/
+logs/
+log_tensorboard/
+wandb/
+mlruns/
+.cache/
+*.log
+.ipynb_checkpoints/
+
+# Bulky regenerable training logs under research (gates/JSON kept)
+research/tables/rankers/*_train.log

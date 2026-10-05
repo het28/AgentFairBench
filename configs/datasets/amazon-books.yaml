@@ -1,0 +1,26 @@
+# RecBole atomic config — Amazon Books (e-commerce subset)
+#
+# Gate 0: `agentfairbench prepare --dataset amazon-books --dataset-config configs/datasets/amazon-books.yaml`
+# Source: McAuley Amazon Review Data via RecBole processed mirror.
+
+data_path: data/recbole
+field_separator: "\t"
+seq_separator: " "
+
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+RATING_FIELD: rating
+TIME_FIELD: timestamp
+
+load_col:
+  inter: [user_id, item_id, rating, timestamp]
+
+filter_inter_by_user_or_item: True
+user_inter_num_interval: "[0,inf)"
+item_inter_num_interval: "[0,inf)"
+rm_dup_inter: ~
+
+MAX_ITEM_LIST_LENGTH: 50
+ITEM_LIST_LENGTH_FIELD: item_length
+LIST_SUFFIX: _list
+POSITION_FIELD: position_id

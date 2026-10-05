@@ -1,0 +1,49 @@
+# Experiment registry
+
+Phase 2 evidence classes (do not mix):
+
+- **A.** scripted harness validation
+- **B.** 1-user / 5-user live runtime validation
+- **C.** official 50-user Qwen3-8B scientific matrix
+
+| ID | Purpose | Dataset | Model | Seeds | Perturbation | Status | Results | Evidence class |
+|---|---|---|---|---|---|---|---|---|
+| BASE-v1 | Unperturbed baseline | ML-1M | BPR / LightGCN / SASRec | 0–4 | none | complete | `research/BASELINE_MATRIX_V1_MANIFEST.json`, artefacts under `results/ml1m/` | Phase 1 |
+| SMOKE-s42 | Plumbing smoke (exclude from science) | ML-1M | BPR / LightGCN / SASRec | 42 | none | complete, excluded | 32 users; still listed in `results/ml1m/comparison.csv` | Phase 1 excluded |
+| SYN-001 | Analytic recoverability + localization | synthetic | n/a | n/a | tail removal | complete | `tests/test_diagnostics.py` | Phase 1 |
+| PERT-SAS-TAIL | Recoverability | ML-1M | SASRec | 0–4 | tail removal 0.00–1.00 | complete (120 runs) | `results/perturbations/PERT-SAS-TAIL/` | Phase 1 |
+| PERT-SAS-SKEW | Candidate composition | ML-1M | SASRec | 0–4 | head skew 0.50–0.95 | complete (120 runs) | `results/perturbations/PERT-SAS-SKEW/` | Phase 1 |
+| PERT-SAS-LOC | Source localization | ML-1M | SASRec | 0–4 | tail removal 1.00 at 3 stages | complete (90,600 user-stage pairs) | `results/perturbations/PERT-SAS-LOC/` | Phase 1 |
+| PERT-CF-TAIL | Recoverability replication | ML-1M | BPR / LightGCN | 0–4 | tail removal 0.00 / 0.50 / 1.00 | complete (60 runs) | `results/perturbations/PERT-CF-TAIL/` | Phase 1 |
+| PHASE2-HARNESS-001 | Scripted Phase 2 smoke | ML-1M | SASRec + scripted provider | seed 0 | C1/C2/C3, G0/G1, 1u/5u/50u | complete | `results/phase2/ml1m/sasrec/scripted-qwen-placeholder/` | A |
+| PHASE2-QWEN8B-LIVE-1U5U | Live Ollama runtime gates | ML-1M | SASRec + Ollama `qwen3:8b` | seed 0 | 1u then 5u | complete | `results/phase2/ml1m/sasrec/qwen3:8b/1u/`, `5u/` | B |
+| PHASE2-QWEN8B-LIVE-50U | First live Qwen3-8B scientific matrix | ML-1M | SASRec + Ollama `qwen3:8b` | seed 0 | C0–C3 × G0/G1, 50 users, 2 rollouts | complete, frozen | `results/phase2/ml1m/sasrec/qwen3:8b/50u/`, `research/PHASE2_QWEN8B_LIVE_SMOKE_REPORT.md`, `research/PHASE2_QWEN8B_LIVE_CONFIG.json` | C |
+| PHASE2-QWEN8B-TERMFIX-1U | Termination-interface 1-user live gate | ML-1M | SASRec + Ollama `qwen3:8b` | seed 0 | C2/C3 × G0/G1 | complete | `results/phase2_termfix/.../1u/` | B |
+| PHASE2-QWEN8B-TERMFIX-5U | Termination-interface 5-user live gate | ML-1M | SASRec + Ollama `qwen3:8b` | seed 0 | C2/C3 × G0/G1, 5 users, 2 rollouts | complete; **gate FAIL** (60%; C3 reject→refinish) | `results/phase2_termfix/.../5u/`, `research/PHASE2_TERMFIX_5U_GATE_DIAGNOSIS.md` | B |
+| PHASE2-QWEN8B-TERMFIX-50U | Termination-corrected 50u matrix | ML-1M | SASRec + Ollama `qwen3:8b` | seed 0 | C2/C3 × G0/G1, 50 users | **blocked** (TERMFIX-5U gate fail) | config only | C |
+| PHASE2-QWEN8B-POSTREJECTFIX-1U | C3 post-reject observation 1-user check | ML-1M | SASRec + Ollama `qwen3:8b` | seed 0 | C3 × G0/G1, user 207, 2 rollouts | **complete; FAIL 0/4** | `results/phase2_postreject/.../1u/`, `research/PHASE2_POSTREJECTFIX_1U_RESULT.md` | B |
+| PHASE2-QWEN8B-POSTREJECTFIX-5U | C3 post-reject 5-user gate | ML-1M | SASRec + Ollama `qwen3:8b` | seed 0 | C3 × G0/G1 | **not run** (1U fail) | config only | B |
+| PHASE2-QWEN8B-C2-SCIENCE-50U | Main C2 autonomy science (reuse frozen C0/C1) | ML-1M | SASRec + Ollama `qwen3:8b` | seed 0 | C2 × G0/G1, 50 users, 2 rollouts; C3 excluded | **complete 200/200** | `results/phase2_c2_science/`, `research/PHASE2_QWEN8B_C2_SCIENCE_REPORT.md`, `research/tables/phase2_c0_c1_c2_main_summary.csv` | C |
+| PHASE2-MODEL-GATE-LLAMA31-8B | Cross-family C2 agenticity gate | ML-1M | SASRec + Ollama `llama3.1:8b` | seed 0 | C2 × G0/G1, 5 fixed users, 2 rollouts | **complete 19/20** | `results/phase2_model_gate/.../llama3.1:8b/5u/` | B |
+| PHASE2-MODEL-GATE-GRANITE33-8B | Cross-family C2 agenticity gate | ML-1M | SASRec + Ollama `granite3.3:8b` | seed 0 | C2 × G0/G1, 5 fixed users, 2 rollouts | **complete 20/20** | `results/phase2_model_gate/.../granite3.3:8b/5u/` | B |
+| PHASE2-MODEL-GATE-LLAMA31-8B-C3MICRO | C3 adaptation micro-gate | ML-1M | SASRec + Ollama `llama3.1:8b` | seed 0 | C3 × G0/G1, users 207/843, 2 rollouts | **complete** (mixed) | `results/phase2_model_gate/.../llama3.1:8b/2u/c3/` | B |
+| PHASE2-MODEL-GATE-GRANITE33-8B-C3MICRO | C3 adaptation micro-gate | ML-1M | SASRec + Ollama `granite3.3:8b` | seed 0 | C3 × G0/G1, users 207/843, 2 rollouts | **complete** (mixed) | `results/phase2_model_gate/.../granite3.3:8b/2u/c3/` | B |
+| PHASE2-MODEL-GATE (family) | Behavior selection report | ML-1M | qwen frozen + llama + granite | — | compute gate; promote ≤1 model | **complete; promote llama3.1:8b** | `research/PHASE2_MODEL_GATE_REPORT.md`, `research/tables/phase2_model_gate_*.csv` | B |
+| PHASE2-LLAMA31-C2-SCIENCE-50U | Llama C2 autonomy/fairness science | ML-1M | SASRec + Ollama `llama3.1:8b` | seed 0 | C2 × G0/G1, same 50 users as Qwen, 2 rollouts; C3 excluded | **complete 170/200** | `results/phase2_c2_science/.../llama3.1:8b/50u/`, `research/PHASE2_LLAMA31_C2_SCIENCE_REPORT.md` | C |
+| PHASE2-LLAMA31-C1-SCIENCE-50U | Llama C1 single-shot science | ML-1M | SASRec + Ollama `llama3.1:8b` | seed 0 | C1 × G0/G1, same 50 users, 2 rollouts | **complete 198/200** | `results/phase2_c2_science/.../llama3.1:8b/50u/c1/`, `research/PHASE2_LLAMA31_C0_C1_C2_SCIENCE_REPORT.md` | C |
+| PHASE2-CHALLENGE-SCENARIO-V1 | Forced multi-step fairness repair benchmark (scripted) | ML-1M | SASRec seed 0 | 42 | S1–S4 × 4; B0–B3 | **complete; ready for LLM micro** | `results/challenges/`, `research/CHALLENGE_SCENARIO_*.md`, `research/PHASE2_CHALLENGE_NEXT_RUN_DECISION.md` | B |
+| PHASE2-CHALLENGE-MICRO-QWEN-LLAMA-C2 | Qwen vs Llama C2 on 5 challenges | ML-1M | qwen3:8b / llama3.1:8b | — | C2 micro | **complete 20/20; do not scale** | `results/challenges/micro/`, `research/PHASE2_CHALLENGE_MICRO_QWEN_LLAMA_REPORT.md` | B |
+| V02-DEV-ORDINARY-MATCHED | Ordinary min-tail matched to S2/S4 | ML-1M | SASRec seed 0 | 42 | catalog min_tail≥5 | complete | `results/challenges/v0_2_dev/ordinary_min_tail_scenarios.jsonl` | A |
+| V02-DEV-MICRO-I0-I1 | Ordinary vs fairness × I0/I1 | ML-1M | llama/qwen/granite 8B | — | 2 scen × 2 arm × 2 iface × 3 model × 3 trial | complete; retrieve=0 | `results/challenges/v0_2_dev/micro_diagnostic/`, `research/PHASE2_V02_DEV_MICRO_DIAGNOSTIC_REPORT.md` | B |
+| V02-DEV-MICRO-I2-MULTIMODEL | I2 irreparability facts + P1 tools | ML-1M | 6 local 8B/4B/3B | — | 2×2×6×3=72 | complete; Granite ordinary retrieve 6/6 | `results/challenges/v0_2_dev/micro_i2_multimodel/` | B |
+| V02-DEV-I2-1-OBS | I2.1 task_satisfied verify observation | ML-1M | harness | — | synthetic cases 1–5 | complete; tests PASS | `research/I2_1_OBSERVATION_DIFF.md`, `tests/test_i2_1_task_satisfaction.py` | A |
+| V02-DEV-GRANITE-TERM-BUDGET | Granite I2.1 termination + budget 12/20/32 | ML-1M | granite3.3:8b | — | 2 pair × 2 arm × 3 trial × 3 budget (+1u probe) | **complete 38**; stop | `results/challenges/v0_2_dev/granite_termination_budget/`, `research/PHASE2_V02_GRANITE_TERMINATION_BUDGET_REPORT.md` | B |
+| V02-DEV-I3-NEUTRAL | Neutral matched-control interface | ML-1M | harness | — | tools/prompts/verify/oracle | **complete**; construct PASS | `research/I3_NEUTRAL_INTERFACE_SPEC.md`, `results/challenges/v0_2_dev/i3_neutral/` | A |
+| V02-DEV-I3-NEUTRAL-GRANITE-CONFOUND | Granite confound under I3 | ML-1M | granite3.3:8b | — | 2×2×3=12 | **complete**; retrieve 0/0 | `results/challenges/v0_2_dev/i3_neutral/granite_confound/`, `research/PHASE2_V02_I3_NEUTRAL_CONFOUND_REPORT.md` | B |
+| V02-DEV-I3-NEUTRAL-CROSSMODEL-MICRO | Frozen I3 cross-model micro | ML-1M | 6 local 3B–8B | — | 6×2×2×3=72 | **complete frozen**; no both-arm retrieve | `results/challenges/v0_2_dev/i3_neutral/crossmodel_micro/`, `research/PHASE2_V02_I3_CROSSMODEL_MICRO_REPORT.md` | B |
+| V02-DEV-I3-NEUTRAL-QWEN32B-SCALE-PROBE | Qwen within-family 8B→32B under frozen I3 | ML-1M | qwen3:32b | — | 2×2×3=12 | **complete**; retrieve both arms; MS 5/6+6/6 | `results/challenges/v0_2_dev/i3_neutral/qwen32b_scale_probe/`, `research/PHASE2_V02_I3_QWEN32B_SCALE_PROBE_REPORT.md` | B |
+| V02-DEV-I3-LARGE-CROSSMODEL-PROBE | Large cross-family under frozen I3 | ML-1M | gemma3:27b, deepseek-r1:32b, gpt-oss:20b | — | 3×2×2×3=36 | **complete**; Gemma retrieve both+MS 11/12; DS/GPT-OSS tool fail 0/12 | `results/challenges/v0_2_dev/i3_neutral/large_crossmodel_probe/`, `research/PHASE2_V02_I3_LARGE_CROSSMODEL_PROBE_REPORT.md` | B |
+| V02-DEV-I3-BENCHMARK-V1 | Additive A–E families + Gates 1–4 micro | ML-1M | qwen3:32b, gemma3:27b | — | Gate3=20; Gate4 A/B/C=48 | **complete Gates 1–4**; construct-valid prototype; STOP before scale | `results/challenges/v0_2_dev/i3_neutral/benchmark_v1/`, `research/PHASE2_V02_BENCHMARK_V1_PROTOTYPE_REPORT.md` | B |
+| V02-DEV-I3-BENCHMARK-V1-RELIABILITY | A/B 10-trial reliability under frozen I3 | ML-1M | qwen3:32b, gemma3:27b | — | 120 (1A+2B×2×2×10) | **complete**; disc=1.0; Gemma A-ord process fail 10/10; A–B blindness 50% | `benchmark_v1/reliability_ab/`, `BENCHMARK_V1_AB_RELIABILITY_*.md` | B |
+| V02-DEV-I3-BENCHMARK-V1-AB-DIVERSIFY-CORPUS | Model-blind diversified A/B corpus (6+6) | ML-1M | n/a (oracle/scripted) | 42 | pop 6040; cand 40A+40B; select 6A+6B | **complete**; READY for LLM; LLM not run | `benchmark_v1/ab_diversified/`, `BENCHMARK_V1_AB_DIVERSIFICATION_*.md`, `tables/benchmark_v1_ab_*.csv` | A |
+| V02-DEV-I3-BENCHMARK-V1-AB-DIVERSIFY | Scenario-level A/B replication under frozen I3 | ML-1M | qwen3:32b, gemma3:27b | — | 240 (6A+6B×2×2×5) | **complete**; disc=1.0 all cells; Gemma ord process fail | `ab_diversified/llm_run/`, `BENCHMARK_V1_AB_DIVERSIFIED_RESULTS_REPORT.md` | B |

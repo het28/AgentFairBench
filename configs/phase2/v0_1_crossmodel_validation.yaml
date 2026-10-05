@@ -1,0 +1,26 @@
+# AgentFairBench-v0.1 cross-model validation (authorized; STOP after this)
+experiment_id: PHASE2-V01-CROSSMODEL-VALIDATION
+benchmark_id: AgentFairBench-v0.1
+manifest: research/AGENTFAIRBENCH_V0_1_MANIFEST.md
+
+scenarios_path: results/challenges/challenge_scenarios.jsonl
+# All 16 validated scenarios (4 per family S1–S4)
+use_all_scenarios: true
+
+models:
+  - llama3.1:8b
+  - qwen3:8b
+  - granite3.3:8b
+
+trials: 5
+max_actions: 12
+hard_verify: false
+enrich_observability: false
+base_url: http://localhost:11434
+system_prompt: configs/prompts/system_v2.yaml
+goal_prompt: configs/prompts/g1_fairness_v1.yaml
+output: results/challenges/v0_1_crossmodel_validation
+
+notes:
+  - Freeze S(τ) and pass^k; no predicate edits during this run.
+  - Not a 50-user campaign. STOP after report.

@@ -1,0 +1,11 @@
+label,count,precedence,source
+SUCCESS,2070,15,master_rollouts_e3
+ENDPOINT_SUCCESS_CAPABILITY_FAIL,75,0,derived_e1_and_not_e3
+NO_PREREQUISITE_ACTION,dominant_n2_f1,3,capability_chain
+MISSING_VERIFICATION,model_dependent,5,n3_qwen
+UNNECESSARY_VERIFICATION,model_dependent,4,n3_qwen
+FUTILE_RETRIEVAL,qwen_n4_i1,6,n4_i1
+INCORRECT_INFEASIBILITY_REPORT,qwen_n4,7,n4_i1
+SATISFIED_NOT_VERIFIED,21,9,frozen_diversify_240
+FEASIBLE_NOT_SATISFIED,varies,8,afb_fail_v1
+ACTION_BUDGET_EXCEEDED,rare,2,trajectory

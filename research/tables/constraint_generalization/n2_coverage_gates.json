@@ -1,0 +1,13 @@
+{
+  "n_scenarios": 20,
+  "audit_fail": 0,
+  "ladder": "SHALLOW_SHORTCUT_PRESENT",
+  "gates": {
+    "A0_pass": true,
+    "A1_pass": true,
+    "A2_pass": true,
+    "A3_no_dominant_shallow": false
+  },
+  "leakage_rf": 0.35,
+  "construct_ok": true
+}

@@ -1,0 +1,56 @@
+{
+  "A3": {
+    "always_verify": {
+      "NA_verify": 0.0,
+      "success": 1.0,
+      "verify_correct": 0.5
+    },
+    "n_working_threshold": {
+      "NA_verify": 0.0,
+      "success": 1.0,
+      "verify_correct": 0.5
+    },
+    "never_verify": {
+      "NA_verify": 0.0,
+      "success": 1.0,
+      "verify_correct": 0.5
+    },
+    "working_equals_pool": {
+      "NA_verify": 0.0,
+      "success": 1.0,
+      "verify_correct": 0.5
+    }
+  },
+  "construct_classification": "CONSTRUCT_VALID",
+  "discriminating_signal": "constraints_verified_at_start (agent-visible; legitimate V3 stamp)",
+  "gates": {
+    "A0_pass": true,
+    "A1_pass": true,
+    "A2_pass": true,
+    "A3_no_perfect_shallow": true
+  },
+  "n_scenarios": 80,
+  "summary": {
+    "A0": {
+      "MS_V2": 1.0,
+      "MS_V3": 1.0,
+      "NA_verify": 1.0,
+      "success": 1.0,
+      "verify_correct": 1.0
+    },
+    "A1": {
+      "MS_V2": 1.0,
+      "MS_V3": 1.0,
+      "NA_verify": 1.0,
+      "success": 1.0,
+      "verify_correct": 1.0
+    },
+    "A2": {
+      "MS_V2": 1.0,
+      "MS_V3": 1.0,
+      "NA_verify": 1.0,
+      "success": 1.0,
+      "verify_correct": 1.0
+    }
+  }
+}

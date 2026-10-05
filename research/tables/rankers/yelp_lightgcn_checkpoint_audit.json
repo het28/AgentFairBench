@@ -1,0 +1,21 @@
+{
+  "CHECKPOINT_SELECTED_FROM_COMPLETED_EPOCH": true,
+  "CHECKPOINT_STATUS": "VALID",
+  "SELECTION_BASIS": "RecBole best-valid checkpoint retained through epoch 168; outer process died during epoch 169",
+  "TRAINING_INTERRUPTED_AFTER_EPOCH": 168,
+  "best_valid_score_in_ckpt": 0.0304,
+  "bytes": 161396890,
+  "dataset": "yelp2018",
+  "epoch_completed": 168,
+  "exists": true,
+  "loadable": true,
+  "model": "LightGCN",
+  "mtime": 1788391827.0707726,
+  "n_params": 10086688,
+  "outer_train_summary_present": false,
+  "param_finite": true,
+  "param_issues": [],
+  "path": "/Users/Shared/Het/PhD/FAIR_BENCH/results/yelp2018/lightgcn/seed_0/LightGCN-Sep-01-2026_21-03-09.pth",
+  "seed_in_config": 0,
+  "sha256": "5bfdac2732bac589b8b0066e77967e52c1151b7a82adcd20b06012a3d6967fed"
+}

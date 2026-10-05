@@ -1,0 +1,22 @@
+{
+  "dataset_id": "hetrec2011-lastfm-2k",
+  "version": "1.0 (May 2011)",
+  "source": "GroupLens HetRec 2011",
+  "download_url": "https://files.grouplens.org/datasets/hetrec2011/hetrec2011-lastfm-2k.zip",
+  "license": "non-commercial (HetRec readme)",
+  "zip_sha256": "6738f48195667ff03caaab4d32ca9a3133d8cc026b7c3cdaf6ce1010e913c59c",
+  "inter_sha256": "c116b46e496cc39e6a038284f845394f9379bf0e81377d6de35732572aed1d29",
+  "inter_path": "data/recbole/lastfm/lastfm.inter",
+  "n_interactions": 92834,
+  "n_users": 1892,
+  "n_items": 17632,
+  "fields": [
+    "user_id",
+    "item_id",
+    "weight",
+    "timestamp"
+  ],
+  "timestamp_policy": "placeholder_zero_no_temporal_claim",
+  "recbole_s3_status": "403_forbidden",
+  "sasrec_authorized": false
+}

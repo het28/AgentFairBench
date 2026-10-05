@@ -1,0 +1,7 @@
+model,state,p_retrieve,matched_success,n
+gemma3:27b,F1,0.0,0.0,220
+gemma3:27b,F2,0.0,1.0,220
+qwen3:32b,F1,0.0,0.0,220
+qwen3:32b,F2,0.0,0.8,220
+A2_tool_mediated,F1,1.0,1.0,40
+A2_tool_mediated,F2,0.0,1.0,40

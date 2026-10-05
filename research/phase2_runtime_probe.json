@@ -1,0 +1,19 @@
+{
+  "cuda_available": false,
+  "disk_free_gb_at_cwd": 218.82542037963867,
+  "environment": "local",
+  "gpu_name": "mps",
+  "inference_stacks_present": {
+    "llama_cpp": false,
+    "llama_cpp_python": false,
+    "transformers": true,
+    "vllm": false
+  },
+  "llm_clients_present": [
+    "openai"
+  ],
+  "mps_available": true,
+  "platform": "darwin",
+  "python_version": "3.9.6 (default, Nov 11 2024, 03:15:38) \n[Clang 16.0.0 (clang-1600.0.26.6)]",
+  "torch_version": "2.4.1"
+}

@@ -1,0 +1,7 @@
+label,rank_endpoint,rank_compressed,rank_max
+C0 G0,0,0,0
+C0 G1,1,1,1
+C1 G0,4,4,4
+C1 G1,5,5,5
+C2 G0,2,2,2
+C2 G1,3,3,3

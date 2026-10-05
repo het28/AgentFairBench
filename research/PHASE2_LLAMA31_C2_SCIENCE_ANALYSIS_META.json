@@ -1,0 +1,19 @@
+{
+  "audit_pass_rate": 0.85,
+  "c0_vs_c2_blind_ep0.05_tr0.025": 0.0,
+  "experiment_id": "PHASE2-LLAMA31-C2-SCIENCE-50U",
+  "immediate_finish_rate": 0.0,
+  "mean_actions": 6.017647058823529,
+  "multi_step_agentic_rate": 1.0,
+  "n_audit_pass": 170,
+  "n_c2": 200,
+  "n_c2_completed": 170,
+  "n_c2_failed": 30,
+  "notes": "C1 not run for Llama; C0 from LIVE-50U; Qwen C2 frozen cross-model reference",
+  "ranking_reversals_endpoint_compressed": 305,
+  "ranking_tau_endpoint_compressed": 0.632766092697702,
+  "unique_action_sequences": {
+    "G0": 23,
+    "G1": 34
+  }
+}

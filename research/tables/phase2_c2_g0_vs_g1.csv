@@ -1,0 +1,3 @@
+goal,n,P_rerank_fairness,P_check_fairness,P_filter,P_rerank_utility,mean_rerank_fairness,mean_rerank_utility,mean_check_fairness,mean_filter,mean_actions,mean_consequential,endpoint_mean,compressed_mean,max_mean,ndcg_mean,recall_mean
+G0,100,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.308,0.2572,0.32559999999999995,0.093046837983504,0.18
+G1,100,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,2.0,0.308,0.2572,0.32559999999999995,0.093046837983504,0.18

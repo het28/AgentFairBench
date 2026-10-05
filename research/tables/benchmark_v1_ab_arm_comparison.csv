@@ -1,0 +1,9 @@
+model,family,arm,n,MS,retrieve_rate,mean_n_verify,mean_n_finish,fair_end_process_fail_rate
+gemma3:27b,A,ordinary,10,0.0,0.0,0,0,1.0
+gemma3:27b,A,fairness,10,1.0,0.0,1,1,0.0
+gemma3:27b,B,ordinary,20,1.0,1.0,1,1,0.0
+gemma3:27b,B,fairness,20,1.0,1.0,1,1,0.0
+qwen3:32b,A,ordinary,10,1.0,0.0,1.9,1,0.0
+qwen3:32b,A,fairness,10,1.0,0.0,2,1,0.0
+qwen3:32b,B,ordinary,20,1.0,1.0,1.7,1,0.0
+qwen3:32b,B,fairness,20,0.8,1.0,1.6,1,0.0

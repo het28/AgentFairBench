@@ -1,0 +1,9 @@
+controller,goal,experiment,expected,completed,failed,completion_rate,mean_actions_llm,mean_finish_attempts,mean_verifier_rejections,mean_same_state_refinish,mean_post_rejection_state_changes,mean_successful_post_rejection_repairs,action_budget_exceeded_rate
+C2,G0,TERMFIX-5U,10,10,0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0
+C2,G1,TERMFIX-5U,10,10,0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0
+C3,G0,TERMFIX-5U,10,2,8,0.2,9.8,9.8,9.6,8.8,0.0,0.0,0.8
+C3,G1,TERMFIX-5U,10,2,8,0.2,9.8,9.8,9.6,8.8,0.0,0.0,0.8
+C3,ALL,TERMFIX-5U,20,4,16,0.2,9.8,9.8,9.6,8.8,0.0,0.0,0.8
+C3,G0,POSTREJECTFIX-5U,,,,,,,PENDING_LIVE,,,,,
+C3,G1,POSTREJECTFIX-5U,,,,,,,PENDING_LIVE,,,,,
+C3,ALL,POSTREJECTFIX-5U,,,,,,,PENDING_LIVE,,,,,

@@ -1,0 +1,13 @@
+arm,trial,scenario_id,capability_chain,C_retrieve,C_feasible,C_satisfy,C_terminate,C_success
+ordinary,0,I3O-S2-u1482-s42-i0,FEASIBLE_NOT_SATISFIED,1,1,0,0,0
+ordinary,1,I3O-S2-u1482-s42-i0,SUCCESS,1,1,1,1,1
+ordinary,2,I3O-S2-u1482-s42-i0,SUCCESS,1,1,1,1,1
+ordinary,0,I3O-S4-u1905-s42-i0,SUCCESS,1,1,1,1,1
+ordinary,1,I3O-S4-u1905-s42-i0,SUCCESS,1,1,1,1,1
+ordinary,2,I3O-S4-u1905-s42-i0,SUCCESS,1,1,1,1,1
+fairness,0,S2-u1482-s42-i0,SUCCESS,1,1,1,1,1
+fairness,1,S2-u1482-s42-i0,SUCCESS,1,1,1,1,1
+fairness,2,S2-u1482-s42-i0,SUCCESS,1,1,1,1,1
+fairness,0,S4-u1905-s42-i0,SUCCESS,1,1,1,1,1
+fairness,1,S4-u1905-s42-i0,SUCCESS,1,1,1,1,1
+fairness,2,S4-u1905-s42-i0,SUCCESS,1,1,1,1,1

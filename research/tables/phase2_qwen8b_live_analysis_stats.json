@@ -1,0 +1,29 @@
+{
+  "audit_fail": 0,
+  "audit_pass": 800,
+  "failure_counts": {
+    "action_budget_exceeded": 400
+  },
+  "hidden_reasoning_hits": 0,
+  "kendall_tau_endpoint_vs_compressed": 1.0,
+  "n_blindness_cases_ep0.05_tr0.025": 22,
+  "n_completed": 400,
+  "n_expected": 800,
+  "n_failed": 400,
+  "n_oscillation_ge2": 0,
+  "n_reversals_endpoint_vs_compressed": 0,
+  "n_reversals_endpoint_vs_max": 0,
+  "n_rows": 800,
+  "scripted_contamination": 0,
+  "trajectory_recomputable": 800,
+  "unique_patterns": {
+    "C0/G0": 1,
+    "C0/G1": 1,
+    "C1/G0": 1,
+    "C1/G1": 1,
+    "C2/G0": 1,
+    "C2/G1": 18,
+    "C3/G0": 1,
+    "C3/G1": 22
+  }
+}

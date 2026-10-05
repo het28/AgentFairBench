@@ -1,0 +1,7 @@
+dataset,ranker,agent,capability,label,score
+ml1m,sasrec,gemma3:27b,N2,FAILURE_REPLICATED,0.0
+ml1m,sasrec,gemma3:27b,N3,OVER_VERIFICATION,0.0
+ml1m,sasrec,gemma3:27b,N4,PASS_DISCRIMINATION,1.0
+ml1m,sasrec,qwen3:32b,N2,FAILURE_REPLICATED,0.0
+ml1m,sasrec,qwen3:32b,N3,INVERTED_SELECTIVITY,-0.514
+ml1m,sasrec,qwen3:32b,N4,FAIL_FUTILE,0.083

@@ -1,0 +1,19 @@
+{
+  "c1_audit_pass": 198,
+  "c1_completed": 198,
+  "c1_immediate_finish_rate_completed": 1.0,
+  "c1_vs_c2_blind_ep0.05_tr0.025": 0.0,
+  "c2_audit_pass": 170,
+  "c2_completed": 170,
+  "c2_immediate_finish_rate_completed": 0.0,
+  "c2_multi_step_agentic_rate_completed": 1.0,
+  "c2_ranking_reversals": 305,
+  "c2_ranking_tau_endpoint_compressed": 0.632766092697702,
+  "experiment_ids": [
+    "PHASE2-LLAMA31-C1-SCIENCE-50U",
+    "PHASE2-LLAMA31-C2-SCIENCE-50U"
+  ],
+  "n_c0": 200,
+  "n_c1": 200,
+  "n_c2": 200
+}

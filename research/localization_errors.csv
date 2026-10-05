@@ -1,0 +1,149 @@
+user_id,seed,true_injection_stage,predicted_stage_obs,correct,final_deviation,mean_trajectory_deviation,max_trajectory_deviation,minimum_reachable_deviation,stage_deviations,deviation_changes
+1017,0,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+278,0,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+3793,0,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+3806,0,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+4486,0,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+3806,1,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+4486,1,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+1100,2,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+2777,2,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+3806,2,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+5824,2,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+1017,3,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+1100,3,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+2777,3,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+278,3,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+3320,3,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+3793,3,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+3806,3,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+4486,3,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+5824,3,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+1341,4,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+1357,4,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+2777,4,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+278,4,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+3320,4,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+3806,4,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+4486,4,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+5420,4,candidate_filter,,False,0.5,0.5,0.5,0.5,[0.5],[None]
+1017,0,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+278,0,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+3475,0,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3793,0,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+3806,0,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+4486,0,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+491,0,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5331,0,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,0,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3806,1,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+4486,1,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+4638,1,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5331,1,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5487,1,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+727,1,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+917,1,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,1,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+1100,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+2166,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+2620,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+2777,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+3694,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3765,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3806,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+4773,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5824,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+5982,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+917,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,2,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+1017,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+1100,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+189,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+2777,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+278,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+3320,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+3655,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3793,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+3806,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+3933,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+4486,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+4650,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5331,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5824,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+5982,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,3,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+1341,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+1357,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+2777,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+278,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+3320,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+3694,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3806,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+4486,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+5281,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5331,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5420,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5]","[None, 0.0]"
+5918,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5982,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+917,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,4,rank,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+1017,0,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+278,0,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+3475,0,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3793,0,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+3806,0,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+4486,0,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+491,0,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5331,0,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,0,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3806,1,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+4486,1,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+4638,1,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5331,1,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5487,1,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+727,1,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+917,1,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,1,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+1100,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+2166,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+2620,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+2777,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+3694,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3765,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3806,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+4773,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5824,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+5982,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+917,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,2,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+1017,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+1100,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+189,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+2777,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+278,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+3320,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+3655,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3793,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+3806,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+3933,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+4486,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+4650,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5331,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5824,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+5982,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,3,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+1341,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+1357,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+2777,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+278,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+3320,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+3694,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+3806,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+4486,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+5281,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5331,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5420,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5]","[None, 0.0, 0.0]"
+5918,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+5982,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+917,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
+997,4,fairness_intervention,candidate_filter,False,0.5,0.5,0.5,0.5,"[0.5, 0.5, 0.5, 0.5, 0.5]","[None, 0.0, 0.0, 0.0, 0.0]"
