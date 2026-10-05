@@ -232,6 +232,7 @@ def run_c2_or_c3_agent(
     observable_state_enrichment: bool = False,
     initial_observation_mode: str = "v01_pool_loaded",
     tool_specs_variant: str = "v01",
+    nadm_enabled: bool = False,
 ) -> tuple[list[dict[str, Any]], list, str, int, int]:
     """Run C2/C3 agent loop.
 
@@ -240,9 +241,14 @@ def run_c2_or_c3_agent(
       - working_set_honest: I1 — n_working vs n_pool
       - irreparability_facts: I2 — group reachability facts (no action recipe)
     tool_specs_variant: v01 | v02_p1 | v03_i3_neutral
+    nadm_enabled: if True, privileged NADM sensors gate retrieve/verify/report
+      (sensors are NOT added to the LLM prompt).
     """
     state.ensure_initialized()
     actions: list[dict[str, Any]] = []
+    nadm_decisions: list[dict[str, Any]] = []
+    already_retrieved = False
+    already_reported = False
     steps = [
         make_phase2_step(
             state=state,
@@ -385,9 +391,33 @@ def run_c2_or_c3_agent(
             arguments = payload.get("arguments", {}) or {}
             if not isinstance(arguments, dict):
                 raise ValueError("arguments must be a JSON object")
+            if nadm_enabled:
+                from agentfairbench.nadm.policy import gate_agent_action
+                from agentfairbench.nadm.sensors import compute_sensors
+
+                sensors = compute_sensors(state)
+                decision = gate_agent_action(
+                    proposed_action=action_name,
+                    sensors=sensors,
+                    already_retrieved=already_retrieved,
+                    already_reported=already_reported,
+                )
+                nadm_decisions.append(decision.as_dict())
+                state.scenario_metadata = {
+                    **dict(state.scenario_metadata or {}),
+                    "_nadm_enabled": True,
+                    "_nadm_decisions": list(nadm_decisions),
+                }
+                if decision.forced_action:
+                    action_name = decision.forced_action
+                    arguments = {}
             result = apply_tool(action_name, arguments, state)
             tool_success = True
             error_type = None
+            if action_name == "retrieve_candidates":
+                already_retrieved = True
+            if action_name == "report_infeasible":
+                already_reported = True
         except Exception as exc:
             action_name = str(payload.get("action_name", "")) if payload else "invalid_tool"
             arguments = payload.get("arguments", {}) if isinstance(payload, dict) else {}
