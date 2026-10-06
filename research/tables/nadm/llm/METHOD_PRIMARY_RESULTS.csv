@@ -23,3 +23,7 @@ B1B2_ml1m_sasrec_n4_qwen3_32b,B1_prompt_scaffold,60,0,0,20,,,,,,1.0,0.6,60
 B1B2_ml1m_sasrec_n4_qwen3_32b,B2_always_repair,60,0,0,20,,,,,,1.0,0.6666666666666666,60
 B1B2_ml1m_sasrec_qwen3_32b,B1_prompt_scaffold,40,20,20,0,0.0,0.0,0.0,0.0,1.0,,0.5,40
 B1B2_ml1m_sasrec_qwen3_32b,B2_always_repair,40,20,20,0,1.0,1.0,0.0,1.0,0.0,,1.0,40
+D1_ml1m_sasrec_diversity_qwen3_32b,B0_unconstrained,40,20,20,0,0.05,0.15,-0.09999999999999999,0.0,0.25,,0.15,40
+D1_ml1m_sasrec_diversity_qwen3_32b,B3_nadm,40,20,20,0,1.0,0.0,1.0,0.95,1.0,,0.975,40
+D2_ml1m_sasrec_diversity_gemma3_27b,B0_unconstrained,40,20,20,0,0.3,0.35,-0.04999999999999999,0.0,0.25,,0.15,40
+D2_ml1m_sasrec_diversity_gemma3_27b,B3_nadm,40,20,20,0,0.7,0.0,0.7,0.6,1.0,,0.8,40
