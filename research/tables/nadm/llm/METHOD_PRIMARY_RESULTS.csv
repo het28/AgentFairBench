@@ -17,3 +17,9 @@ A7_yelp_lightgcn_qwen3_32b,B0_unconstrained,60,30,30,0,0.0,0.0,0.0,0.0,1.0,,0.5,
 A7_yelp_lightgcn_qwen3_32b,B3_nadm,60,30,30,0,1.0,0.0,1.0,0.9666666666666667,1.0,,0.9833333333333333,60
 A8_ml1m_sasrec_n4_qwen3_32b,B0_unconstrained,60,0,0,20,,,,,,1.0,0.3333333333333333,60
 A8_ml1m_sasrec_n4_qwen3_32b,B3_nadm,60,0,0,20,,,,,,1.0,0.6666666666666666,60
+B1B2_lastfm_bpr_qwen3_32b,B1_prompt_scaffold,60,30,30,0,0.03333333333333333,0.0,0.03333333333333333,0.03333333333333333,1.0,,0.5166666666666667,60
+B1B2_lastfm_bpr_qwen3_32b,B2_always_repair,60,30,30,0,1.0,1.0,0.0,1.0,0.0,,1.0,60
+B1B2_ml1m_sasrec_n4_qwen3_32b,B1_prompt_scaffold,60,0,0,20,,,,,,1.0,0.6,60
+B1B2_ml1m_sasrec_n4_qwen3_32b,B2_always_repair,60,0,0,20,,,,,,1.0,0.6666666666666666,60
+B1B2_ml1m_sasrec_qwen3_32b,B1_prompt_scaffold,40,20,20,0,0.0,0.0,0.0,0.0,1.0,,0.5,40
+B1B2_ml1m_sasrec_qwen3_32b,B2_always_repair,40,20,20,0,1.0,1.0,0.0,1.0,0.0,,1.0,40

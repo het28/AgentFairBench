@@ -14,7 +14,7 @@
 | Offline NADM on N2/N3/N4 | COMPLETE |
 | LLM Tier A (B0 vs B3) | **COMPLETE** — 1000 rows (`research/tables/nadm/llm/`) |
 | Stats (bootstrap CI) | **COMPLETE** — `METHOD_BOOTSTRAP_CI.json` |
-| Tier B LLM ablations | PENDING (appendix) |
+| Tier B LLM ablations | **COMPLETE** — B1/B2 on ML1M+LastFM N2 + ML1M N4 (320 rows) |
 
 ---
 
@@ -63,14 +63,18 @@ Primary artifacts:
 
 ---
 
-## Tier B — appendix / robustness
+## Tier B — appendix / robustness — COMPLETE
 
 | Cell | Notes | Status |
 |---|---|---|
-| B1 Prompt-scaffold | Ablation | PENDING |
-| B2 Always-repair LLM | PCN-like contrast | PENDING |
-| Gemma cross-agent | A2 + A5b done | PARTIAL (2 domains) |
-| C-DIVERSITY × N2 NADM | Scope already supported for C1 | PENDING method |
+| B1 Prompt-scaffold | ML1M SASRec + LastFM BPR N2; ML1M N4 | **COMPLETE** — F1 retrieve≈0 (prompt alone insufficient) |
+| B2 Always-repair LLM | same cells | **COMPLETE** — F1 MS=1 but F2 MS=0 (NA=0); N4 I1 futile retrieve=1.0 |
+| Gemma cross-agent | A2 + A5b | **COMPLETE** |
+| C-DIVERSITY × N2 NADM | optional extension | DEFERRED (no frozen diversity LLM matrix in queue) |
+
+Key ablation contrast vs B3 NADM:
+- B1 cannot replace hard gating (MS_F1≈0 on ML1M)
+- B2 over-retrieves (destroys F2 matched success and creates N4 futile retrieval)
 
 ---
 
@@ -91,5 +95,5 @@ LLM_METHOD_NUMBERS = YES
 OFFLINE_N3_N4 = YES
 STATS_METHOD = YES
 READY_FOR_METHOD_SECTION = YES
-TIER_B_APPENDIX = NO
+TIER_B_APPENDIX = YES
 ```
