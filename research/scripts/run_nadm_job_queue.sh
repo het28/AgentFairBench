@@ -20,6 +20,8 @@ run_cell () {
   local states="$4"
   local out="research/tables/nadm/llm/${cell}.jsonl"
   local log="/tmp/nadm_jobs/${cell}.log"
+  # Keep AppArmor unloaded (snap ollama IPC fix)
+  /home/asus3/bin/keep_ollama_aa_off.sh 2>/dev/null || true
   echo "===== START ${cell} $(date -Is) =====" | tee -a "$log"
   python -u research/scripts/nadm_llm_matrix.py \
     --scenarios "$scenarios" \

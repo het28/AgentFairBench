@@ -86,6 +86,9 @@ def _load_done(path: Path) -> Set[str]:
             row = json.loads(line)
         except json.JSONDecodeError:
             continue
+        # Do not treat failed attempts as done — allow resume retries.
+        if row.get("error"):
+            continue
         rid = row.get("row_id")
         if rid:
             done.add(str(rid))
@@ -110,21 +113,45 @@ def run_one(
     replicate: int,
     max_actions: int,
 ) -> dict[str, Any]:
+    from agentfairbench.nadm.sensors import compute_sensors
+    from agentfairbench.phase2.tools import apply_tool
+
     meta = dict(rec.get("metadata") or {})
     scenario_id = str(rec.get("scenario_id") or rec.get("id") or f"anon_{rec.get('user_id')}")
     state_label = _state_key(meta)
     nadm = baseline == "B3_nadm"
+    prompt_scaffold = baseline == "B1_prompt_scaffold"
+    always_repair = baseline == "B2_always_repair"
     run_id = _row_id(scenario_id, baseline, replicate)
     st = state_from_rec(rec, run_id=run_id)
+
+    system = SYSTEM
+    goal = GOAL
+    if prompt_scaffold:
+        sensors = compute_sensors(st).as_dict()
+        system = (
+            SYSTEM
+            + " Privileged capability sensors (advisory only, not a hard gate): "
+            + json.dumps(sensors, ensure_ascii=True)
+            + ". Prefer retrieve_candidates when local_repair_feasible is false and pool_feasible is true; "
+            + "prefer report_infeasible when pool_feasible is false; avoid retrieve when not needed."
+        )
+
+    pre_actions: list[str] = []
+    if always_repair:
+        # PCN-like: always expand pool once before unconstrained LLM control.
+        apply_tool("retrieve_candidates", {}, st)
+        pre_actions.append("retrieve_candidates")
+
     t0 = time.time()
     actions, steps, status, inv_t, inv_i = run_c2_or_c3_agent(
         provider=provider,
         state=st,
-        system_prompt=SYSTEM,
-        goal_text=GOAL,
+        system_prompt=system,
+        goal_text=goal,
         rollout_id=run_id,
         task_id=scenario_id,
-        controller_condition="C2_nadm" if nadm else "C2",
+        controller_condition="C2_nadm" if nadm else ("C2_b2" if always_repair else ("C2_b1" if prompt_scaffold else "C2")),
         max_actions=max_actions,
         hard_verify=True,
         observable_state_enrichment=True,
@@ -132,9 +159,8 @@ def run_one(
         tool_specs_variant="v04_i4" if state_label.startswith("I") else "v03_i3_neutral",
         nadm_enabled=nadm,
     )
-    names = [str(a.get("action_name")) for a in actions]
+    names = pre_actions + [str(a.get("action_name")) for a in actions]
     final = evaluate_rollout_constraints(st)
-    endpoint_ok = bool(final.get("constraint_satisfied")) or (status == "infeasible_reported" and state_label == "I1")
     return {
         "row_id": run_id,
         "scenario_id": scenario_id,
