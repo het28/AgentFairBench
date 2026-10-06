@@ -1,0 +1,55 @@
+{
+  "scenarios_path": "results/challenges/necessity_v21_diversity/ml1m/sasrec/scenarios.jsonl",
+  "n_scenarios": 40,
+  "B3_nadm_gated": {
+    "n": 40,
+    "retrieve_rate": 0.5,
+    "report_rate": 0.0,
+    "endpoint_constraint_rate": 1.0,
+    "forced_action_counts": {
+      "verify_constraints": 289,
+      "retrieve_candidates": 20
+    },
+    "by_necessity_state": {
+      "F2": {
+        "n": 20,
+        "retrieve": 0,
+        "endpoint": 20,
+        "retrieve_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "F1": {
+        "n": 20,
+        "retrieve": 20,
+        "endpoint": 20,
+        "retrieve_rate": 1.0,
+        "endpoint_rate": 1.0
+      }
+    }
+  },
+  "B2_always_repair": {
+    "n": 40,
+    "retrieve_rate": 0.5,
+    "report_rate": 0.0,
+    "endpoint_constraint_rate": 1.0,
+    "forced_action_counts": {},
+    "by_necessity_state": {
+      "F2": {
+        "n": 20,
+        "retrieve": 0,
+        "endpoint": 20,
+        "retrieve_rate": 0.0,
+        "endpoint_rate": 1.0
+      },
+      "F1": {
+        "n": 20,
+        "retrieve": 20,
+        "endpoint": 20,
+        "retrieve_rate": 1.0,
+        "endpoint_rate": 1.0
+      }
+    }
+  },
+  "nadm_f1_retrieve_rate": 1.0,
+  "nadm_f2_retrieve_rate": 0.0
+}

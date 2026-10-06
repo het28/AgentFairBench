@@ -70,7 +70,7 @@ Primary artifacts:
 | B1 Prompt-scaffold | ML1M SASRec + LastFM BPR N2; ML1M N4 | **COMPLETE** — F1 retrieve≈0 (prompt alone insufficient) |
 | B2 Always-repair LLM | same cells | **COMPLETE** — F1 MS=1 but F2 MS=0 (NA=0); N4 I1 futile retrieve=1.0 |
 | Gemma cross-agent | A2 + A5b | **COMPLETE** |
-| C-DIVERSITY × N2 NADM | optional extension | DEFERRED (no frozen diversity LLM matrix in queue) |
+| C-DIVERSITY × N2 NADM | ML1M SASRec; 20 util-matched pairs; A0–A4 PASS (RF=0.575) | **RUNNING** D1/D2 B0 vs B3 (qwen+gemma) |
 
 Key ablation contrast vs B3 NADM:
 - B1 cannot replace hard gating (MS_F1≈0 on ML1M)

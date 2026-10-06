@@ -21,12 +21,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _extra_features(rec: dict) -> dict[str, float]:
     meta = rec.get("metadata") or {}
+    family = str(meta.get("constraint_family") or "C-FAIR")
     cert = meta.get("oracle_certificate") or {}
-    init_rank = [str(x) for x in rec.get("initial_ranking", [])]
-    pool = [str(x) for x in rec.get("candidate_item_ids", [])]
     feats = features_from_record(rec)
     out = {k: float(v) for k, v in feats.items()}
-    out["initial_tv"] = float(cert.get("initial_tv", rec.get("initial_endpoint_tv", 0.0)))
     out["initial_score_sum"] = float(rec.get("initial_score_sum", 0.0))
     out["utility_floor"] = float(rec.get("utility_floor", 0.0))
     out["n_actions_available"] = 6.0  # fixed I3 tool set proxy
@@ -34,8 +32,11 @@ def _extra_features(rec: dict) -> dict[str, float]:
     out["forbidden_count"] = float(len(meta.get("forbidden_categories") or []))
     out["min_distinct"] = float(meta.get("min_distinct", 0))
     out["min_tail"] = float(meta.get("min_tail", 0))
-    out["working_repair_feasible_cert"] = float(bool(cert.get("working_repair_feasible")))
-    out["pool_repair_feasible_cert"] = float(bool(cert.get("pool_repair_feasible")))
+    # Fairness TV is only meaningful for C-FAIR; including it on C-DIVERSITY makes A4
+    # test an irrelevant leftover scalar from shared scenario schema.
+    if family == "C-FAIR":
+        out["initial_tv"] = float(cert.get("initial_tv", rec.get("initial_endpoint_tv", 0.0)))
+    # Do NOT include privileged oracle certificate labels (working/pool repair flags).
     return out
 
 
