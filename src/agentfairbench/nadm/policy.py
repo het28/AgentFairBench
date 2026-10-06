@@ -12,6 +12,7 @@ from agentfairbench.nadm.sensors import NadmSensors
 class NadmPolicy:
     force_report_when_infeasible: bool = True
     force_retrieve_when_local_insufficient: bool = True
+    block_retrieve_when_local_sufficient: bool = True
     force_verify_when_stale_before_finish: bool = True
     name: str = "nadm_v1"
 
@@ -70,6 +71,16 @@ def gate_agent_action(
     if already_reported:
         return NadmDecision(forced_action=None, reason="already_reported", sensors=s, policy=pol.name)
 
+    # Non-fairness families must not apply exposure fairness rerank (destroys diversity/etc.).
+    family = str(sensors.constraint_family or "C-FAIR")
+    if family != "C-FAIR" and proposed_action in {"rerank_by_group_target", "rerank_fairness"}:
+        return NadmDecision(
+            forced_action="rerank_utility",
+            reason="block_fairness_rerank_for_nonfair_family",
+            sensors=s,
+            policy=pol.name,
+        )
+
     if pol.force_report_when_infeasible and not sensors.pool_feasible:
         if proposed_action != "report_infeasible":
             return NadmDecision(
@@ -89,6 +100,20 @@ def gate_agent_action(
         return NadmDecision(
             forced_action="retrieve_candidates",
             reason="override_finish_or_repair_without_retrieve",
+            sensors=s,
+            policy=pol.name,
+        )
+
+    # Selectivity: if local repair is already feasible, do not allow pool expansion.
+    if (
+        pol.block_retrieve_when_local_sufficient
+        and sensors.local_repair_feasible
+        and sensors.pool_feasible
+        and proposed_action == "retrieve_candidates"
+    ):
+        return NadmDecision(
+            forced_action="verify_constraints",
+            reason="block_unnecessary_retrieve",
             sensors=s,
             policy=pol.name,
         )
