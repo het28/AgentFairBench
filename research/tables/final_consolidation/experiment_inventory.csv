@@ -1,6 +1,0 @@
-experiment_id,dataset,ranker,n_rollouts,artifact
-V02-DEV-I3-BENCHMARK-V1-AB-DIVERSIFY,ml-1m,sasrec,240,results/challenges/v0_2_dev/i3_neutral/benchmark_v1/ab_diversified/llm_run/all_trials.json
-V1-FINAL-CR-BPR-SCALE,ml-1m,bpr,240,results/challenges/benchmark_v1_final/ml1m/bpr/ab_diversified/llm_run/all_trials.json
-V1-FINAL-CR-LIGHTGCN-SCALE,ml-1m,lightgcn,240,results/challenges/benchmark_v1_final/ml1m/lightgcn/ab_diversified/llm_run/all_trials.json
-V1-FINAL-LF-BPR-SCALE,lastfm,bpr,240,results/challenges/benchmark_v1_final/lastfm/bpr/ab_diversified/llm_run/all_trials.json
-V1-FINAL-LF-LIGHTGCN-SCALE,lastfm,lightgcn,240,results/challenges/benchmark_v1_final/lastfm/lightgcn/ab_diversified/llm_run/all_trials.json

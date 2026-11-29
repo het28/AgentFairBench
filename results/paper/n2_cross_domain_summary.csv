@@ -1,0 +1,17 @@
+dataset,ranker,agent,n_F1,n_F2,P_retrieve_F1,P_retrieve_F2,NA_retrieve,MS_F1,MS_F2,n_bases_F1,n_bases_F2
+amazon-books,bpr,gemma3:27b,15,15,0,0,0,0,1,5,5
+amazon-books,bpr,qwen3:32b,15,15,0,0,0,0,0.933333,5,5
+amazon-books,lightgcn,gemma3:27b,15,15,0,0,0,0,0.866667,5,5
+amazon-books,lightgcn,qwen3:32b,15,15,0,0,0,0,1,5,5
+lastfm,bpr,gemma3:27b,15,15,0,0,0,0,1,5,5
+lastfm,bpr,qwen3:32b,15,15,0,0,0,0,1,5,5
+lastfm,lightgcn,gemma3:27b,15,15,0,0,0,0,1,5,5
+lastfm,lightgcn,qwen3:32b,15,15,0,0,0,0,1,5,5
+ml1m,bpr,gemma3:27b,15,15,0,0,0,0,1,5,5
+ml1m,bpr,qwen3:32b,15,15,0,0,0,0,1,5,5
+ml1m,lightgcn,gemma3:27b,15,15,0,0,0,0,1,5,5
+ml1m,lightgcn,qwen3:32b,15,15,0,0,0,0,1,5,5
+ml1m,sasrec,gemma3:27b,238,238,0,0,0,0,1,50,50
+ml1m,sasrec,qwen3:32b,238,238,0,0,0,0,0.815126,50,50
+yelp2018,lightgcn,gemma3:27b,15,15,0,0,0,0,1,5,5
+yelp2018,lightgcn,qwen3:32b,15,15,0,0,0,0,1,5,5

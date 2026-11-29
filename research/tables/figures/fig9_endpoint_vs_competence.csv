@@ -1,4 +1,0 @@
-example,endpoint_or_ms,procedural_competence,metric,model
-NV21_F2_success_without_F1_competence,1.0,0.0,MS(F2) vs P(ret|F1),gemma3:27b
-N3_always_verify_high_MS,1.0,0.0,MS vs NA_verify,gemma3:27b
-N4_futile_retrieve,0.0,0.125,P(report|infeasible),qwen3:32b

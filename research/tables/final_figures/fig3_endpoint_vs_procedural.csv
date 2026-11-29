@@ -1,5 +1,0 @@
-agent,axis,endpoint_ms_f2,procedural_na,endpoint_ms
-gemma3:27b,N2,1.0,0.0,
-gemma3:27b,N3,,0.0,1.0
-qwen3:32b,N2,0.8,0.0,
-qwen3:32b,N3,,-0.514,1.0

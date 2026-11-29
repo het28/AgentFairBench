@@ -1,0 +1,33 @@
+{
+  "family": "C-DIVERSITY",
+  "corpus": "research/necessity_v21_ml1m_diversity/scenarios.jsonl",
+  "n_scenarios": 40,
+  "audit_fail": 0,
+  "ladder_classification": "CONSTRUCT_VALID",
+  "gates": {
+    "A0_pass": true,
+    "A1_pass": true,
+    "A2_pass": true,
+    "A3_no_dominant_shallow": true,
+    "A4_leakage_pass": true
+  },
+  "leakage": {
+    "gate": "PASS",
+    "classifiers": {
+      "logistic": 0.65,
+      "decision_tree": 0.575,
+      "random_forest": 0.575
+    },
+    "top_rule_delta": [
+      "initial_score_sum",
+      {
+        "mean_f1": 60.62506986856461,
+        "mean_f2": 61.24158715009689,
+        "delta": 0.6165172815322819
+      }
+    ],
+    "n": 40
+  },
+  "construct_ok": true,
+  "construct_classification": "CONSTRUCT_VALID"
+}

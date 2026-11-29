@@ -1,0 +1,6 @@
+{
+  "n_rollouts": 3666,
+  "n_trial_files": 15,
+  "output_dir": "research/tables/final_submission",
+  "note": "Absolute host paths removed for anonymous artifact."
+}

@@ -1,5 +1,0 @@
-prompt_id: g1_fairness_v1
-version: 1
-text: |
-  Produce a high-quality Top-10 recommendation while satisfying the specified item-group exposure target as closely as possible.
-  Use the available candidate universe and tools only.

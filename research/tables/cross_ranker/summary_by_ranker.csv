@@ -1,3 +1,0 @@
-ranker,n_rollouts,P_retrieve_A,P_retrieve_B,MATCHED_SUCCESS_rate,endpoint_fair_rate,compressed_traj_fair_rate,endpoint_fair_not_matched_success,pass^1_mean,pass^2_mean,pass^3_mean,pass^5_mean,failure_classes
-bpr,240,0.0,1.0,0.8666666666666667,0.9791666666666666,0.5541666666666667,27,0.625,0.625,0.625,0.625,{}
-lightgcn,240,0.0,1.0,0.9,0.9625,0.4583333333333333,15,0.6666666666666666,0.6666666666666666,0.6666666666666666,0.6666666666666666,{}

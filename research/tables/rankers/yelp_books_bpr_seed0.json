@@ -1,8 +1,0 @@
-{
-  "dataset": "yelp2018",
-  "model": "BPR",
-  "ndcg@10": 0.0147,
-  "quality_verdict": "QUALITY_PASS",
-  "recall@10": 0.0273,
-  "seed": 0
-}

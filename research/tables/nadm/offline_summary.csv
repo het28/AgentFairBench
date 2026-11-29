@@ -1,9 +1,0 @@
-tag,n,f1_retrieve,f2_retrieve,endpoint
-capability_cells_lastfm_lightgcn_necessity_v21,60,1.0,0.0,1.0
-capability_cells_lastfm_bpr_necessity_v21,60,1.0,0.0,1.0
-capability_cells_ml1m_lightgcn_necessity_v21,60,1.0,0.0,1.0
-capability_cells_ml1m_bpr_necessity_v21,60,1.0,0.0,1.0
-capability_cells_amazon-books_lightgcn_necessity_v21,60,1.0,0.0,1.0
-capability_cells_amazon-books_bpr_necessity_v21,60,1.0,0.0,1.0
-capability_cells_yelp2018_lightgcn_necessity_v21,60,1.0,0.0,1.0
-necessity_v21_ml1m_sasrec,52,1.0,0.0,1.0

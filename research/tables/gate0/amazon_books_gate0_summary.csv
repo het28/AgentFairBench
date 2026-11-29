@@ -1,7 +1,0 @@
-dataset,metric,value
-amazon-books,n_users,6489
-amazon-books,n_items,7884
-amazon-books,n_interactions,67190
-amazon-books,raw_sha256,87d923ddac2aacf40c1d0e0e056dbf4bf69c9c7d41852c6b434e781e759c0707
-amazon-books,processed_sha256,bab719a0c65e42d5620109b47e2cf463adbe720826c1b7140ade676adf9575be
-amazon-books,mapping_hash,c75a3c609e20fd5e

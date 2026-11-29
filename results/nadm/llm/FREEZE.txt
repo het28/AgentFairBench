@@ -1,0 +1,2 @@
+frozen_at_utc=2026-10-07T18:03:42Z
+note=Aggregated METHOD summaries only; raw JSONL trial dumps excluded from this artifact.

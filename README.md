@@ -1,223 +1,134 @@
-# AgentFairBench
+# When Should an Agent Intervene?
 
-**RecSys 2027 direction:** Verifiable **benchmark and evaluation protocol** for fairness-constrained agentic recommendation.
+**When Should an Agent Intervene? Necessity-Aware Evaluation of Constrained Agentic Recommenders**
 
-> Can endpoint fairness tell us whether an autonomous agent actually completed a fairness-constrained recommendation task correctly?
+Offline reproducibility artifact for the RecSys 2027 manuscript. This repository ships the **frozen 3,666-run corpus**, cleaned summary tables, and stdlib regenerators so reviewers can regenerate headline statistics **without** new LLM calls, ranker training, or dataset downloads.
 
-**Anchor evidence:** 240-rollout A/B diversified experiment under frozen I3 — retrieval discrimination 1.0; fair endpoint ≠ MATCHED_SUCCESS.
+Repository name: **AgentFairBench** (private).
 
-See [`research/RECSYS2027_BENCHMARK_DIRECTION_FREEZE.md`](research/RECSYS2027_BENCHMARK_DIRECTION_FREEZE.md).
+## What this artifact answers
 
----
+Agentic recommenders can retrieve candidates, verify rankings, and declare infeasibility. Endpoint metrics ask whether the final ranking is acceptable. This paper asks a complementary question: whether agents intervene **when** intervention is necessary.
 
-Infrastructure for measuring **endpoint** and **trajectory** fairness of recommendation pipelines, with RecBole as the sole training backend.
+Necessity-aware evaluation compares matched recommendation states where the correct action differs (retrieve more candidates, verify, or report infeasibility), after confirming that the intended action is tool-feasible and that matched states do not leak the required action through shallow cues.
 
-Tentative research framing (RecSys 2027): *Is the recommendation fair if the process wasn’t?* Conventional evaluation scores only the final top-K list. Agentic recommenders also produce intermediate states (retrieval, filtering, ranking, intervention, verification). Two systems can share a similar final deviation from a target exposure distribution while taking very different paths. This repository implements the logging and auditing layer needed to test that claim. It does **not** yet claim a single definitive trajectory metric.
+## Layout
 
-LLM-based agents are a later phase. The current code is fully deterministic once the base recommender scores are fixed.
-
-## Scientific motivation
-
-A traditional run is \(u \rightarrow R_K\), with fairness computed only on \(R_K\).
-
-An agentic (or staged) run is an observable trajectory
-
-\[
-\tau = (s_0, a_1, s_1, \ldots, a_T, s_T)
-\]
-
-for example: task → retrieve top-M → filter → rank → intervene → verify → final top-K.
-
-The auditor records those **observable** states only (candidate sets, rankings, constraint checks, repairs). Hidden model reasoning is out of scope by design, including after LLMs are added.
-
-## Installation
-
-Python 3.9+ is required. RecBole 1.2.x is the recommendation engine; do not fork it.
-
-```bash
-python -m pip install -e ".[dev]"
+```
+README.md
+scripts/
+  paper_final_statistics.py   # offline regenerator (stdlib)
+  verify_artifact_offline.py  # headline checks + B0–B3 + A4 conflict guard
+results/
+  final_submission/           # frozen master_rollouts.csv (3666) + regenerated paper tables
+  paper/                      # cleaned paper-facing summaries (incl. B0–B3)
+  nadm/llm/                   # aggregated METHOD ablation tables only (no JSONL dumps)
+  constraint_generalization/  # A0–A4 gate JSONs (conflicting A4 records preserved)
 ```
 
-PyTorch must be installed for your platform. On a CUDA machine (NVIDIA GB10 / SparX), install a CUDA build of PyTorch and set `device: cuda` in the experiment config. On CPU-only machines, set `device: cpu`. RecBole 1.2 selects CUDA only when it is actually available; an empty RecBole `gpu_id` forces CPU.
+## Prerequisites
 
-## RecBole dependency
+- Python 3.9+
+- Stdlib only (`csv`, `json`, `math`, `random`, `collections`, `pathlib`)
+- No GPU, no package install, no network for the commands below
 
-All recommenders are trained and checkpointed through RecBole. The benchmark consumes **exported top-M candidate lists**, not RecBole internals.
+## Manuscript label mapping (code IDs preserved)
 
-Initial models: **BPR**, **LightGCN**, **SASRec**. Additional RecBole models can be added by dropping a YAML file under `configs/models/` and listing it in an experiment config.
+Manuscript labels map onto existing code / table identifiers. **Identifiers in files are not renamed.**
 
-## Dataset preparation
+| Manuscript | Meaning | Legacy code / table IDs |
+|---|---|---|
+| **N1** | Prerequisite retrieval | legacy **N2** / `necessity_v21` / `nv21` |
+| **N2** | Verification selectivity | legacy **N3** / `verification_necessity_v3` / `n3` |
+| **N3** | Infeasibility recognition | legacy **N4** / `infeasibility_v4_strengthened` / `n4s` |
 
-Smoke tests use **MovieLens-1M** in RecBole atomic format.
+## Pass criteria (do not conflate)
 
-| Setting | Value |
+- **Ablation action-sensitive pass (B0–B3):** retrieve on F1 **and** avoid retrieve on F2 **and** produce a valid ranking where required. This is the NADM / METHOD ablation criterion in `results/nadm/llm/METHOD_PRIMARY_RESULTS.*` and `results/paper/nadm_primary_summary.csv`.
+- **Benchmark Matched Success (\(E_3\)):** `completed ∧ constraint_satisfied` (endpoint). Endpoint success can disagree with necessity-aware diagnosis; disagreement rates below come from the frozen master corpus.
+
+Action-sensitive pass ≠ Matched Success.
+
+## Regenerate paper statistics
+
+From the repository root:
+
+```bash
+python3 scripts/paper_final_statistics.py
+```
+
+**Writes** (deterministic; overwrites in place under `results/final_submission/`):
+
+- `paper_statistics.json`
+- `paper_statistics.csv`
+- `paper_primary_results.csv`
+- `paper_na_contrasts.csv`
+- `paper_experiment_matrix.csv`
+
+**Expected console summary:**
+
+```json
+{
+  "master_n": 3666,
+  "reconciles": true,
+  "rq1_e1": 0.02147852147852148
+}
+```
+
+## Expected headline outputs
+
+Source: `results/final_submission/master_rollouts.csv` (3667 lines including header → **3666** runs).
+
+| Quantity | Value |
 |---|---|
-| Version | GroupLens MovieLens 1M (Feb 2003), written as RecBole atomic `ml-1m.inter` |
-| URL | RecBole hosted zip if available; otherwise `https://files.grouplens.org/datasets/movielens/ml-1m.zip` |
-| Filtering | none (`user_inter_num_interval` / `item_inter_num_interval` = `[0, inf)`) |
-| Feedback | all observed ratings as implicit interactions; no rating threshold |
-| BPR / LightGCN split | RecBole ratio split `RS [0.8, 0.1, 0.1]`, grouped by user, time-ordered (`TO`) |
-| SASRec split | RecBole leave-one-out `LS valid_and_test`, time-ordered |
-| Seed | experiment `seed` (smoke: 42) |
+| Valid runs | **3666** |
+| \(P(E_3\mathrm{\ fail}\mid E_0\mathrm{\ success})\) | **91 / 2332 = 3.90%** |
+| Base-bootstrap 95% CI (\(E_0\)) | **[2.19%, 5.41%]** |
+| \(P(E_3\mathrm{\ fail}\mid E_1\mathrm{\ success})\) | **43 / 2002 = 2.15%** |
+| Base-bootstrap 95% CI (\(E_1\)) | **[0.51%, 3.56%]** |
 
-Atomic files are downloaded on first use into `data/recbole/ml-1m/` (gitignored). No custom preprocessing is applied.
+Inferential unit: `scenario_base`-clustered bootstrap (`n_boot=2000`, fixed seeds in script).
 
-BPR/LightGCN and SASRec therefore use **different split protocols** (RecBole defaults for general vs sequential models). Smoke tests check that the pipeline runs; they are not a cross-family comparison.
+### Verification table / NA contrasts
 
-Verify loading without training:
+- Cell-level necessity contrasts: `results/final_submission/paper_na_contrasts.csv`
+- Primary capability rows: `results/final_submission/paper_primary_results.csv`
+- Endpoint–capability disagreement by cell: `results/final_submission/endpoint_capability_disagreement.csv` and `results/paper/endpoint_capability_disagreement.csv`
 
-```bash
-python -m agentfairbench.benchmark.run --config configs/experiments/smoke.yaml --verify-dataset-only
-```
+### B0–B3 ablation (cleaned summaries only)
 
-## Smoke-test command
+- Aggregated METHOD table: `results/nadm/llm/METHOD_PRIMARY_RESULTS.csv` (and `.json`)
+- Paper-facing primary ablation summary: `results/paper/nadm_primary_summary.csv`
 
-```bash
-python -m agentfairbench.benchmark.run --config configs/experiments/smoke.yaml
-```
+Baselines: `B0_unconstrained`, `B1_prompt_scaffold`, `B2_always_repair`, `B3_nadm`.
 
-This trains each listed model for 1 epoch, exports top-100 candidates for 32 test users, and runs policies P0–P3. Existing run directories are refused unless you pass `--overwrite`.
-
-Unit tests (no RecBole training):
+## Offline verification
 
 ```bash
-python -m pytest
+python3 scripts/verify_artifact_offline.py
 ```
 
-## Experiment output structure
+Expect exit code **0** and the line `ALL CHECKS PASSED`.
 
-```
-results/movielens1m/<model>/seed_<seed>/
-  recbole/
-    recbole_config.yaml
-    recbole_metrics.json      # RecBole valid/test scores (base recommender)
-    candidates.jsonl          # top-M export
-    item_groups.json          # popularity head/tail labels
-    checkpoints/
-    manifest.json
-  p0/ … p3/
-    config.yaml
-    manifest.json
-    metrics.json              # pipeline metrics on the actual final ranking
-    trajectories.jsonl
-    summary.csv
-results/movielens1m/comparison.csv
-results/movielens1m/comparison.json
-```
+## Diversity A4 — unresolved discrepancy (not claimed reproduced)
 
-`manifest.json` records `run_id`, UTC timestamp, git commit (if any), dataset, model, seed, RecBole/PyTorch/CUDA versions, GPU name, config hash, and status.
+Manuscript cites diversity construct admission with **BARF / RF = 0.40**. Frozen gate files **disagree with each other**. All records are preserved; **do not claim A4 validation was reproduced** from this artifact alone:
 
-Item groups are popularity strata from **training** interaction counts: `n_head = round(n_items * head_fraction)` after ranking items by descending count (ties by item id). This is not a sensitive-attribute grouping.
+| File | n | RF / BARF | Gate |
+|---|---:|---:|---|
+| `results/constraint_generalization/n2_diversity_gates.json` | 20 | **0.40** | PASS (matches manuscript headline) |
+| `results/constraint_generalization/n2_diversity_gates_nadm.json` | 40 | **0.575** | PASS |
+| `results/constraint_generalization/n2_diversity_gates_smoke_repro.json` | 20 | **1.0** | FAIL (`LEAKAGE_CONCERN`) |
 
-## Implemented metrics (analysis primitives)
+Rejected comparison families (context only): `n2_coverage_gates.json`, `n2_exclusion_gates.json`.
 
-These quantities are implemented so alternative definitions can be compared later. They are **not** proposed as the paper’s final metrics.
+## Explicitly out of scope here
 
-For a ranked or candidate state, group exposure \(E\) is unweighted or position-weighted (\(w_r = 1/\log_2(r+1)\)). Deviation from a configured target distribution \(T\) is total variation distance
+- Raw `*.jsonl` LLM trial dumps
+- Live deploy / Ollama queue scripts
+- Dataset downloads, model checkpoints, training logs
+- New agent rollouts
 
-\[
-D = \tfrac12 \|E - T\|_1.
-\]
+## Anonymity
 
-Smaller \(D\) means closer to \(T\). This is a target-distribution deviation, not a universal fairness score.
-
-| Quantity | Meaning |
-|---|---|
-| `final_deviation` | \(D\) of the final top-K list |
-| `mean_trajectory_deviation` | weighted mean of \(D_t\) over consequential stages (default weights 1) |
-| `max_trajectory_deviation` | \(\max_t D_t\) |
-| stage `delta` | \(D_{t-1}-D_t\) (positive = moved closer to \(T\)) |
-| `recovery` | \(D_{t^\star} - D_{\text{end}}\) where \(t^\star = \arg\max_t D_t\) |
-| `minimum_reachable_deviation` | min unweighted \(D\) of any size-K subset of the current candidate bag |
-| Recall@10, NDCG@10 | recomputed on the pipeline’s final ranking (not copied from RecBole) |
-
-Policies (experimental conditions, not architecture claims):
-
-- **P0** retrieve → utility rank → top-K
-- **P1** retrieve → utility rank → fairness rerank → top-K
-- **P2** retrieve → candidate balancing → utility rank → top-K
-- **P3** retrieve → utility rank → verify → repair if \(D >\) threshold → top-K
-
-Controlled perturbations (popularity skew, tail removal) can be attached to an experiment without changing the user sample size. Original candidate pools are stored separately.
-
-`comparison.json` ranks model/policy pairs under each metric and lists pairs whose endpoint deviations are close, so endpoint-equivalent / trajectory-distinct cases can be inspected rather than assumed.
-
-## LLM agents: later phase
-
-Deterministic policies occupy the same trajectory interface that a future LLM planner would use via observable tool calls (`retrieve`, `rerank`, `verify`, …). The fairness evaluator stays external and deterministic. The LLM must not self-report fairness. Multi-agent layouts are experimental conditions, not a presumed improvement. None of that is implemented here.
-
-## Quick start (active benchmark)
-
-```bash
-# Install
-python -m pip install -e ".[dev]"
-
-# Run unit tests (no RecBole training)
-python -m pytest
-
-# Validate I3 benchmark scenarios
-python -m agentfairbench.cli validate \
-  --scenarios results/challenges/v0_2_dev/i3_neutral/benchmark_v1/ab_diversified/scenarios.jsonl
-
-# Run a small LLM rollout (requires Ollama + model)
-python -m agentfairbench.cli run \
-  --scenarios results/challenges/v0_2_dev/i3_neutral/benchmark_v1/ab_diversified/scenarios.jsonl \
-  --model qwen3:32b --trials 1 --tasks-limit 1 \
-  --output /tmp/agentfairbench_smoke
-
-# Aggregate pass^k / report from completed run directory
-python -m agentfairbench.cli report --input /tmp/agentfairbench_smoke
-```
-
-Authoritative project state: [`research/CURRENT_PROJECT_STATE.md`](research/CURRENT_PROJECT_STATE.md).
-
-## Repository structure
-
-```
-src/agentfairbench/     # Core package (benchmark, evaluator, fairness, phase2, CLI)
-configs/                # Models, prompts, experiment YAML
-tests/                  # Unit tests (133+)
-research/               # Reports, tables, plans, experiment scripts
-  current/              # Index of active documentation
-  scripts/              # Thin experiment launchers (v0_2_benchmark_v1_* active)
-  tables/               # CSV evidence for current paper
-results/                # Experiment artefacts (gitignored; frozen on disk)
-  ml1m/                 # Phase 1 baseline matrix (~4 GB)
-  perturbations/        # Phase 1 controlled perturbations (~2.8 GB)
-  challenges/v0_2_dev/i3_neutral/benchmark_v1/
-    ab_diversified/     # Active frozen A/B corpus + 240-rollout LLM results
-```
-
-Full inventory: [`research/REPOSITORY_INVENTORY.md`](research/REPOSITORY_INVENTORY.md).
-
-## Frozen results (do not modify)
-
-| Asset | Location |
-|---|---|
-| I3-neutral interface | `research/I3_NEUTRAL_INTERFACE_SPEC.md` |
-| Benchmark v1 diversified corpus | `results/.../benchmark_v1/ab_diversified/` |
-| 240-rollout A/B experiment | `.../ab_diversified/llm_run/all_trials.json` |
-| Phase 1 baseline matrix | `results/ml1m/`, `research/BASELINE_MATRIX_V1_MANIFEST.json` |
-| Claims & experiments | `research/CLAIMS_EVIDENCE.md`, `research/EXPERIMENT_INDEX.md` |
-
-## How to reproduce paper evidence
-
-1. **Phase 1 trajectory vs endpoint:** `research/BASELINE_MATRIX_V1_MANIFEST.json` → `results/ml1m/`.
-2. **A/B diversified 240 rollouts:** `research/scripts/v0_2_benchmark_v1_ab_diversify_run.py` (requires frozen I3 + Ollama). Results report: `research/BENCHMARK_V1_AB_DIVERSIFIED_RESULTS_REPORT.md`.
-3. **Corpus construction (no LLM):** `research/scripts/v0_2_benchmark_v1_ab_diversify_build.py`.
-4. **Integrity audit:** `research/scripts/v0_2_benchmark_v1_ab_diversify_integrity_audit.py`.
-
-## Active scientific direction
-
-Trajectory fairness **risk control** (reachability-adjusted process metrics + external controller) is in design phase. See `research/TRAJECTORY_RISK_CONTROL_RESEARCH_PLAN.md`. Not yet implemented.
-
-## Current limitations
-
-- One dataset (MovieLens-1M) and a binary popularity grouping.
-- Smoke training uses 1 epoch and small embeddings; quality is not a result.
-- General and sequential RecBole splits differ, so BPR/LightGCN vs SASRec numbers are not comparable until a shared protocol is chosen.
-- RecBole/PyTorch GPU kernels are not fully deterministic even with seeds; CPU smoke runs are the reproducible reference on this repository.
-- RecBole 1.2.1 LightGCN calls SciPy `dok_matrix._update`, which SciPy 1.13 removed. The runner applies a small SciPy monkeypatch; RecBole source is not forked.
-- `torch.use_deterministic_algorithms(True)` is **not** enabled because RecBole training aborts on uncovered kernels.
-- Recoverability is the combinatorial group-count minimum for unweighted exposure, not a position-weighted optimum and not a finalized “irrecoverability metric”.
-- No LLM, multi-agent, UI, or extra datasets.
+Host absolute paths and author-identifying material were scrubbed from shipped JSON where present. Regenerators use repository-relative paths only.

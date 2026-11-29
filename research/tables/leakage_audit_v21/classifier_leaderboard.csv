@@ -1,9 +1,0 @@
-n,majority_balanced_acc,logistic_balanced_acc,logistic_auc,tree_balanced_acc,rf_balanced_acc,feature_group
-40,0.5,0.5,0.5,0.5,0.5,A_structural
-40,0.5,0.5,0.5,0.5,0.5,B_composition
-40,0.5,0.825,0.92125,0.825,0.875,C_utility
-40,0.5,0.5,0.43749999999999994,0.425,0.42500000000000004,D_identity
-40,0.5,0.5,0.5,0.5,0.5,E_meta
-40,0.5,0.825,0.92125,0.825,0.875,F_all_legitimate
-40,0.5,0.825,0.92125,0.825,0.875,G_all_no_identity
-40,0.5,1.0,1.0,1.0,1.0,H_oracle_proxies

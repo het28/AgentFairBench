@@ -1,9 +1,0 @@
-{
-  "dataset": "yelp2018",
-  "model": "LightGCN",
-  "ndcg@10": 0.0252,
-  "quality_verdict": "QUALITY_PASS",
-  "recall@10": 0.0461,
-  "seed": 0,
-  "training_interrupted_after_epoch": 168
-}

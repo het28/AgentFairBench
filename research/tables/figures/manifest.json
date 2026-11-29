@@ -1,9 +1,0 @@
-{
-  "note": "Source CSVs for publication figures; N3/N4s pilot rows appended when complete",
-  "files": [
-    "fig3_nv21_prerequisite.csv",
-    "fig4_n3_verification_micro.csv",
-    "fig5_n4_infeasibility_micro.csv",
-    "fig9_endpoint_vs_competence.csv"
-  ]
-}

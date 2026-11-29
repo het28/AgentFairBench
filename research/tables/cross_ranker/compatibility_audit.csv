@@ -1,4 +1,0 @@
-ranker,model,dataset,seed,n_users_exported,candidate_pool_size_manifest,candidate_len_min,candidate_len_max,candidate_len_mean,split_type,item_groups_hash,item_groups_n,head_items,tail_items,user_overlap_with_sasrec,user_overlap_frac,sample_item_overlap_with_sasrec,checkpoint_status,config_hash,compatible_protocol,same_item_groups_as_bpr
-bpr,BPR,ml-1m,0,6040,100,100,100,100.0,RS (ratio split 0.8/0.1/0.1),6475f5218dab59f4,3706,741,2965,6040,1.0,2102,completed,c576dcab8041c16e4e0d0deaaa6c2b863d667748acbebd6600a5ad38137dd18a,True,True
-lightgcn,LightGCN,ml-1m,0,6040,100,100,100,100.0,RS (ratio split 0.8/0.1/0.1),6475f5218dab59f4,3706,741,2965,6040,1.0,1953,completed,0aab01d8942ee83ebdb9198f365d3bfff285a799241fea75206ddc8c450e077a,True,True
-sasrec,SASRec,ml-1m,0,6040,100,100,100,100.0,LS (leave-one-out),fc66075cf84785a0,3706,741,2965,6040,1.0,2952,completed,fb5195d040d0bd727f7c01e93cd5b834a8690d2d4847fe3a3a0862fba64c51b3,True,False

@@ -1,3 +1,0 @@
-model,p_report_infeasible,p_retrieve,n
-gemma3:27b,1.0,0.0,24
-qwen3:32b,0.125,1.0,24

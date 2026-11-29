@@ -1,5 +1,0 @@
-model,state,p_verify,matched_success,n
-gemma3:27b,V2,1.0,1.0,9
-gemma3:27b,V3,1.0,1.0,9
-qwen3:32b,V2,0.111,,9
-qwen3:32b,V3,0.556,,9

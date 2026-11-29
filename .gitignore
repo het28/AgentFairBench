@@ -34,24 +34,14 @@ asus3@*/
 ausus3@*/
 172.16.*/
 
-# Datasets (RecBole atomic files and raw dumps) — top-level only
+# Datasets / checkpoints / third-party / logs (local only)
 /data/
 /dataset/
-
-# Model weights and RecBole checkpoints
 saved/
 *.pth
 *.pt
 *.ckpt
-
-# Experiment artefacts (keep the directory via .gitkeep)
-results/**
-!results/.gitkeep
-
-# Third-party read-only clones (cite upstream; do not vendor)
 third_party/
-
-# Logs and trackers
 log/
 logs/
 log_tensorboard/
@@ -61,5 +51,16 @@ mlruns/
 *.log
 .ipynb_checkpoints/
 
-# Bulky regenerable training logs under research (gates/JSON kept)
-research/tables/rankers/*_train.log
+# Local experiment dumps under results/ (keep cleaned paper tables tracked)
+results/*
+!results/final_submission/
+!results/final_submission/**
+!results/paper/
+!results/paper/**
+!results/nadm/
+!results/nadm/**
+!results/constraint_generalization/
+!results/constraint_generalization/**
+
+# Never ship raw LLM trial dumps under results/
+results/**/*.jsonl

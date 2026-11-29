@@ -1,6 +1,0 @@
-dataset,source_type,source_url,license,status,raw_sha256,processed_sha256,mapping_hash,gate0,notes
-ml-1m,official_grouplens,https://files.grouplens.org/datasets/movielens/ml-1m.zip,academic_noncommercial,ACQUIRED,,,ml1m_frozen,GATE0_PASS,RecBole S3 403; GroupLens fallback
-lastfm,official_hetrec,https://grouplens.org/datasets/hetrec-2011/,academic_noncommercial,ACQUIRED,,,lastfm_v1,GATE0_PASS,HetRec conversion; no SASRec
-amazon-books,stanford_snap,http://snap.stanford.edu/data/amazon/productGraph/categoryFiles/ratings_Books.csv,SNAP_academic,ACQUIRED,87d923ddac2aacf40c1d0e0e056dbf4bf69c9c7d41852c6b434e781e759c0707,2ef2f19b24dccf46841b8af0688a1350177520157dee780057e72feef0d374a8,676d241a2e6eab27,GATE0_PASS,2M sample k-core; full raw 873MB
-goodreads,manual_catalog_csv,data/raw/goodreads/books.csv,academic_assumed,ACQUIRED_METADATA_ONLY,38608249125de795a50a352c8cba7ccb4ee79d6a379628f6d100921faa6de14e,c4b6ac65043340ebfa88b4daebdb5381bd58a2122b797539fedef39ea5d1d304,,GATE0_BLOCKED,11127 books metadata; NO user-item interactions in raw drop
-yelp2018,yelp_open_dataset,data/raw/yelp2018/archive-3/,Yelp_Dataset_License,ACQUIRED,a4edc050d14eec25373a75e7ee211d42f49f14f47230837d8c7849eb9c5f2f96,54b07f6e6388ac4bffca88e9d85fa8baf9937cda84f78f78ed75b9f87453bf14,7a389e0ca7735a6d,GATE0_PASS,200597 users 114610 items 3.02M interactions k-core 5/5 date<2019
