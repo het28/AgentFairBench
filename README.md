@@ -1,6 +1,6 @@
 # When Should an Agent Intervene? Necessity-Aware Evaluation of Constrained Agentic Recommenders
 
-Code and frozen results for the paper of the same title. The project studies when a constrained agentic recommender should retrieve, repair, or abstain: necessity-aware diagnosis rather than endpoint success alone. The main package lives under `src/agentfairbench`; experiment configs, pipeline scripts, and the tables that back the manuscript sit beside it.
+The project studies when a constrained agentic recommender should retrieve, repair, or abstain: necessity-aware diagnosis rather than endpoint success alone. The main package lives under `src/agentfairbench`; experiment configs, pipeline scripts, and the tables that back the manuscript sit beside it.
 
 Manuscript necessity labels map to older identifiers still used in code and filenames (those IDs were not renamed):
 
