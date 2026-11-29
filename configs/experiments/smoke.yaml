@@ -1,0 +1,42 @@
+# Smoke-test matrix. Not a full experimental campaign.
+# On the SparX cluster set device: cuda.
+
+dataset:
+  name: ml-1m
+  config: configs/datasets/ml-1m.yaml
+
+models:
+  - name: BPR
+    config: configs/models/bpr.yaml
+  - name: LightGCN
+    config: configs/models/lightgcn.yaml
+  - name: SASRec
+    config: configs/models/sasrec.yaml
+
+seed: 42
+device: cpu
+# gpu_id: "0"   # used only when device is cuda
+
+epochs: 1
+candidate_pool_size: 100
+topk: 10
+n_users: 32
+policies: [P0, P1, P2, P3]
+results_dir: results
+overwrite: false
+
+item_groups:
+  method: popularity_quantile
+  head_fraction: 0.2
+
+target_distribution:
+  head: 0.5
+  tail: 0.5
+
+exposure:
+  mode: unweighted
+
+fairness:
+  verify_threshold: 0.05
+
+perturbation: null

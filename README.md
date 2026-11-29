@@ -2,39 +2,55 @@
 
 **When Should an Agent Intervene? Necessity-Aware Evaluation of Constrained Agentic Recommenders**
 
-Offline reproducibility artifact for the RecSys 2027 manuscript. This repository ships the **frozen 3,666-run corpus**, cleaned summary tables, and stdlib regenerators so reviewers can regenerate headline statistics **without** new LLM calls, ranker training, or dataset downloads.
+RecSys 2027 manuscript artifact for the private **AgentFairBench** repository.
 
-Repository name: **AgentFairBench** (private).
+## Honest reproduce scope (read this first)
 
-## What this artifact answers
+| What | Can reviewers do it from this repo? |
+|---|---|
+| Regenerate paper headline tables / CIs from frozen `results/` | **Yes** — stdlib only, offline, no LLM |
+| Inspect the benchmark package (`src/agentfairbench`), configs, and pipeline scripts | **Yes** — code + configs are included |
+| Re-run the full **3,666** LLM/ranker corpus end-to-end | **No, not from this frozen artifact alone** |
+| Claim diversity **A4** validation was reproduced | **No** — conflicting gate records (see below) |
 
-Agentic recommenders can retrieve candidates, verify rankings, and declare infeasibility. Endpoint metrics ask whether the final ranking is acceptable. This paper asks a complementary question: whether agents intervene **when** intervention is necessary.
-
-Necessity-aware evaluation compares matched recommendation states where the correct action differs (retrieve more candidates, verify, or report infeasibility), after confirming that the intended action is tool-feasible and that matched states do not leak the required action through shallow cues.
+**Full live re-runs are out of scope for verifying reported numbers.** The frozen tables are the source of truth for the manuscript statistics. Reproducing the live corpus additionally requires: installing the package and dependencies, RecBole-trained ranker candidate exports / checkpoints, dataset atomic files under `data/` (not shipped), Ollama (or compatible) model panel, and GPU/time to re-roll LLM agents. Those assets were intentionally omitted from this artifact.
 
 ## Layout
 
 ```
 README.md
-scripts/
-  paper_final_statistics.py   # offline regenerator (stdlib)
-  verify_artifact_offline.py  # headline checks + B0–B3 + A4 conflict guard
+pyproject.toml
+src/agentfairbench/     # benchmark package (constraints, NADM, phase2 agents, necessity families)
+configs/                # datasets, models, experiments, phase2, prompts
+scripts/                # offline regenerators + paper pipeline scripts (no deploy/queue shells)
+tests/                  # unit / smoke tests for the package
 results/
-  final_submission/           # frozen master_rollouts.csv (3666) + regenerated paper tables
-  paper/                      # cleaned paper-facing summaries (incl. B0–B3)
-  nadm/llm/                   # aggregated METHOD ablation tables only (no JSONL dumps)
+  final_submission/     # frozen master_rollouts.csv (3666) + regenerated paper tables
+  paper/                # cleaned paper-facing summaries (incl. B0–B3)
+  nadm/llm/             # aggregated METHOD ablation tables only (no JSONL dumps)
   constraint_generalization/  # A0–A4 gate JSONs (conflicting A4 records preserved)
 ```
 
 ## Prerequisites
 
+### Offline table verification (immediate)
+
 - Python 3.9+
-- Stdlib only (`csv`, `json`, `math`, `random`, `collections`, `pathlib`)
-- No GPU, no package install, no network for the commands below
+- Stdlib only
+- No GPU, no package install, no network
+
+### Understanding / extending the benchmark code
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+PyTorch + RecBole are required for training/export paths. Live LLM rollouts need a local Ollama (or OpenAI-compatible) endpoint and the model panel used in the paper.
 
 ## Manuscript label mapping (code IDs preserved)
 
-Manuscript labels map onto existing code / table identifiers. **Identifiers in files are not renamed.**
+Identifiers in files are **not** renamed.
 
 | Manuscript | Meaning | Legacy code / table IDs |
 |---|---|---|
@@ -44,28 +60,30 @@ Manuscript labels map onto existing code / table identifiers. **Identifiers in f
 
 ## Pass criteria (do not conflate)
 
-- **Ablation action-sensitive pass (B0–B3):** retrieve on F1 **and** avoid retrieve on F2 **and** produce a valid ranking where required. This is the NADM / METHOD ablation criterion in `results/nadm/llm/METHOD_PRIMARY_RESULTS.*` and `results/paper/nadm_primary_summary.csv`.
-- **Benchmark Matched Success (\(E_3\)):** `completed ∧ constraint_satisfied` (endpoint). Endpoint success can disagree with necessity-aware diagnosis; disagreement rates below come from the frozen master corpus.
+- **Ablation action-sensitive pass (B0–B3):** retrieve on F1 **and** avoid retrieve on F2 **and** produce a valid ranking where required. See `results/nadm/llm/METHOD_PRIMARY_RESULTS.*` and `results/paper/nadm_primary_summary.csv`.
+- **Benchmark Matched Success (\(E_3\)):** `completed ∧ constraint_satisfied` (endpoint). Endpoint success can disagree with necessity-aware diagnosis.
 
 Action-sensitive pass ≠ Matched Success.
 
-## Regenerate paper statistics
+## Offline commands (reviewers: start here)
 
 From the repository root:
 
 ```bash
 python3 scripts/paper_final_statistics.py
+python3 scripts/verify_artifact_offline.py
 ```
 
-**Writes** (deterministic; overwrites in place under `results/final_submission/`):
+`verify_artifact_offline.py` re-runs the regenerator, checks headline counts/CIs, confirms cleaned B0–B3 summaries, and **guards against claiming A4 when gate files conflict**. Expect exit code **0** and `ALL CHECKS PASSED`.
 
-- `paper_statistics.json`
-- `paper_statistics.csv`
+**Writes** (deterministic; under `results/final_submission/`):
+
+- `paper_statistics.json` / `.csv`
 - `paper_primary_results.csv`
 - `paper_na_contrasts.csv`
 - `paper_experiment_matrix.csv`
 
-**Expected console summary:**
+**Expected console summary shape:**
 
 ```json
 {
@@ -87,28 +105,31 @@ Source: `results/final_submission/master_rollouts.csv` (3667 lines including hea
 | \(P(E_3\mathrm{\ fail}\mid E_1\mathrm{\ success})\) | **43 / 2002 = 2.15%** |
 | Base-bootstrap 95% CI (\(E_1\)) | **[0.51%, 3.56%]** |
 
-Inferential unit: `scenario_base`-clustered bootstrap (`n_boot=2000`, fixed seeds in script).
+Inferential unit: `scenario_base`-clustered bootstrap (`n_boot=2000`, fixed seeds in `scripts/paper_final_statistics.py`).
 
-### Verification table / NA contrasts
+### Related frozen tables
 
-- Cell-level necessity contrasts: `results/final_submission/paper_na_contrasts.csv`
+- NA contrasts: `results/final_submission/paper_na_contrasts.csv`
 - Primary capability rows: `results/final_submission/paper_primary_results.csv`
-- Endpoint–capability disagreement by cell: `results/final_submission/endpoint_capability_disagreement.csv` and `results/paper/endpoint_capability_disagreement.csv`
+- Endpoint–capability disagreement: `results/final_submission/endpoint_capability_disagreement.csv` and `results/paper/endpoint_capability_disagreement.csv`
+- B0–B3 METHOD ablation: `results/nadm/llm/METHOD_PRIMARY_RESULTS.csv` (baselines `B0_unconstrained`, `B1_prompt_scaffold`, `B2_always_repair`, `B3_nadm`)
 
-### B0–B3 ablation (cleaned summaries only)
+## Pipeline scripts (code behind the paper)
 
-- Aggregated METHOD table: `results/nadm/llm/METHOD_PRIMARY_RESULTS.csv` (and `.json`)
-- Paper-facing primary ablation summary: `results/paper/nadm_primary_summary.csv`
+Top-level `scripts/` includes the offline regenerators **and** the paper pipeline used to build corpora, run audits/gates, aggregate NADM cells, and consolidate submission tables. Notable groups:
 
-Baselines: `B0_unconstrained`, `B1_prompt_scaffold`, `B2_always_repair`, `B3_nadm`.
+| Group | Examples |
+|---|---|
+| Offline verify | `paper_final_statistics.py`, `verify_artifact_offline.py` |
+| Submission / figures | `final_submission_consolidation.py`, `final_scientific_consolidation.py`, `v1_final_generate_figure_csvs.py` |
+| NADM B0–B3 | `nadm_llm_matrix.py`, `nadm_aggregate_llm.py`, `nadm_offline_eval.py` |
+| N1 / N2 / N3 corpora | `v1_final_necessity_v21_*`, `v1_final_n3_*`, `v1_final_n4_*` |
+| A0–A4 gates | `final_n2_constraint_family_build.py`, `final_n2_constraint_family_gates.py` |
+| Shared LLM harness | `v0_2_benchmark_v1_micro.py`, `v0_2_benchmark_v1_ab_reliability.py` |
 
-## Offline verification
+These scripts document and support **conceptual** reproduction. They still need local datasets, ranker exports, and LLM endpoints for live runs. Raw per-trial `*.jsonl` dumps are **not** shipped (summaries are).
 
-```bash
-python3 scripts/verify_artifact_offline.py
-```
-
-Expect exit code **0** and the line `ALL CHECKS PASSED`.
+Deploy / Ollama pull / remote queue shell scripts are intentionally **not** included.
 
 ## Diversity A4 — unresolved discrepancy (not claimed reproduced)
 
@@ -122,12 +143,13 @@ Manuscript cites diversity construct admission with **BARF / RF = 0.40**. Frozen
 
 Rejected comparison families (context only): `n2_coverage_gates.json`, `n2_exclusion_gates.json`.
 
-## Explicitly out of scope here
+## Explicitly out of scope in this artifact
 
 - Raw `*.jsonl` LLM trial dumps
-- Live deploy / Ollama queue scripts
-- Dataset downloads, model checkpoints, training logs
-- New agent rollouts
+- Live deploy / Ollama queue / pull scripts
+- Dataset downloads, model checkpoints, training logs, virtualenvs
+- New agent rollouts required to “match” the frozen 3666-run corpus
+- Absolute host paths / secrets
 
 ## Anonymity
 

@@ -64,3 +64,6 @@ results/*
 
 # Never ship raw LLM trial dumps under results/
 results/**/*.jsonl
+
+# Local WIP overlays (not part of reviewer artifact)
+README.local_wip.md

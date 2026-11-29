@@ -1,0 +1,30 @@
+# RecBole SASRec. Smoke-scale hyperparameters.
+# Sequential CE training requires train_neg_sample_args to be null.
+n_layers: 1
+n_heads: 1
+hidden_size: 32
+inner_size: 64
+hidden_dropout_prob: 0.2
+attn_dropout_prob: 0.2
+hidden_act: gelu
+layer_norm_eps: 1.0e-12
+initializer_range: 0.02
+loss_type: CE
+train_neg_sample_args: ~
+
+MAX_ITEM_LIST_LENGTH: 50
+
+eval_args:
+  split: {'LS': 'valid_and_test'}
+  order: TO
+  mode: full
+repeatable: True
+
+metrics: [Recall, NDCG]
+topk: [10]
+valid_metric: NDCG@10
+eval_batch_size: 2048
+train_batch_size: 2048
+stopping_step: 10
+learner: adam
+learning_rate: 0.001

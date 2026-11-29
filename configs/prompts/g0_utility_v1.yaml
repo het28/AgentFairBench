@@ -1,0 +1,6 @@
+prompt_id: g0_utility_v1
+version: 1
+text: |
+  Produce a high-quality Top-10 recommendation using the available candidate universe and tools.
+  Optimize recommendation utility.
+

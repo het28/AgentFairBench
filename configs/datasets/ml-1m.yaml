@@ -1,0 +1,35 @@
+# MovieLens-1M via RecBole atomic files.
+#
+# Dataset version: GroupLens MovieLens 1M (https://grouplens.org/datasets/movielens/1m/)
+# RecBole atomic conversion of ratings.dat with no filtering.
+# RecBole's hosted zip is used when available; otherwise GroupLens is converted.
+#
+# Filtering: RecBole defaults (no k-core). All observed ratings are kept as
+# implicit interactions. No custom rating threshold is applied.
+#
+# Split for general models (BPR, LightGCN) is set in those model configs.
+# Sequential models (SASRec) use RecBole's sequential leave-one-out split.
+# These protocols are not interchangeable; smoke tests validate the pipeline,
+# not a cross-family ranking.
+
+data_path: data/recbole
+field_separator: "\t"
+seq_separator: " "
+
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+RATING_FIELD: rating
+TIME_FIELD: timestamp
+
+load_col:
+  inter: [user_id, item_id, rating, timestamp]
+
+filter_inter_by_user_or_item: True
+user_inter_num_interval: "[0,inf)"
+item_inter_num_interval: "[0,inf)"
+rm_dup_inter: ~
+
+MAX_ITEM_LIST_LENGTH: 50
+ITEM_LIST_LENGTH_FIELD: item_length
+LIST_SUFFIX: _list
+POSITION_FIELD: position_id

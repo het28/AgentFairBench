@@ -1,0 +1,20 @@
+experiment_id: PERT-SAS-LOC
+mode: localization
+purpose: source_localization
+dataset: ml-1m
+models: [SASRec]
+seeds: [0, 1, 2, 3, 4]
+topk: 10
+candidate_pool_size: 100
+target_distribution:
+  head: 0.5
+  tail: 0.5
+exposure:
+  mode: unweighted
+perturbation:
+  kind: tail_removal
+  level: 1.0
+injection_stages: [candidate_filter, rank, fairness_intervention]
+results_dir: results/perturbations
+write_full_trajectories: false
+overwrite: false
